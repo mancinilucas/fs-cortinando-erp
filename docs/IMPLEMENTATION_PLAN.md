@@ -48,13 +48,13 @@ A numeração histórica das fases é preservada; a ordem de execução recomend
 - [x] Fase 11 — Frontend (concluída em 2026-10-21; fechamento em `11-frontend.md`, FRONTEND-32).
 - [ ] Fase 12 — Hardening e entrega.
 
-**Próxima task esperada:** abrir a Fase 12 — Hardening e entrega, em rodada própria.
+**Próxima task esperada:** validar as decisões abertas da iniciativa complementar **Identidade dos documentos e número comercial** (`14-documentos-e-numeracao.md`) e executá-la; em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
 
-A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima fase é a 12, em rodada própria.
+A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima etapa planejada é a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12, em rodada própria.
 
-A iniciativa complementar **Unificação da composição financeira** foi incorporada à seção 3 sem reclassificar as fases concluídas. UFIN-01 a UFIN-07 estão concluídas e a iniciativa está encerrada. Com isso, a próxima etapa planejada do projeto é a Fase 12 — Hardening e entrega, em rodada própria.
+A iniciativa complementar **Unificação da composição financeira** foi incorporada à seção 3 sem reclassificar as fases concluídas. UFIN-01 a UFIN-07 estão concluídas e a iniciativa está encerrada. Com isso, a próxima etapa planejada do projeto passou a ser a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12 — Hardening e entrega, em rodada própria.
 
-A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída em 2026-11-26 (TECIDO-01 a TECIDO-03) e não reclassifica fases anteriores. Ela completa o requisito de `PROJECT_SPEC.md` §2.3/§7.3 que não fazia parte da UFIN e estava implementado apenas parcialmente na Fase 11. A Fase 12 permanece a próxima etapa planejada.
+A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída em 2026-11-26 (TECIDO-01 a TECIDO-03) e não reclassifica fases anteriores. Ela completa o requisito de `PROJECT_SPEC.md` §2.3/§7.3 que não fazia parte da UFIN e estava implementado apenas parcialmente na Fase 11. A Fase 12 permanece a fase funcional seguinte, após a iniciativa complementar de identidade dos documentos e número comercial registrada em §3.
 
 ### 2.3 Classificação das fases
 
@@ -111,7 +111,8 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 | 2 | Fase 8 — Documentos | O PDF comercial consome os dados da Fase 10; a ordem de produção depende apenas do núcleo de Orçamento. Ambos são gerados sob demanda e não persistidos (`ARCHITECTURE.md` §16). **Concluída em 2026-10-20.** |
 | 3 | Fase 9 — Dashboard e consultas restantes | Lê dados já produzidos pelo núcleo de Orçamento e não depende de documentos. A posição após a Fase 8 segue a ordem de entrega definida neste plano; não há dependência técnica. **Concluída em 2026-10-20.** |
 | 4 | Fase 11 — Frontend | Deve ser construído sobre contratos backend estáveis, incluindo documentos, dashboard e dados do negócio. **Concluída em 2026-10-21.** |
-| 5 | Fase 12 — Hardening e entrega | Revisão final, configuração de produção, backup, deploy e smoke tests exigem o escopo funcional e o frontend concluídos. |
+| 5 | Iniciativa complementar — Identidade dos documentos e número comercial | Reformulação visual dos PDFs e mudança do prefixo do número comercial; proposta em 2026-11-26, aguardando validação das decisões abertas. |
+| 6 | Fase 12 — Hardening e entrega | Revisão final, configuração de produção, backup, deploy e smoke tests exigem o escopo funcional e o frontend concluídos. |
 
 Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes não fixam sequência de implementação, e a antecipação da Fase 10 apenas satisfaz a exigência de identidade do negócio no PDF. A numeração histórica das fases permanece inalterada.
 
@@ -127,7 +128,7 @@ Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes n�
 **Inconsistências documentais encontradas nesta reconciliação:**
 
 - `docs/development/03-clientes.md` está atualizado com o fechamento da Fase 3 (CLIENTES-01 a CLIENTES-24 concluídas).
-- As specs `08-documentos.md`, `09-queries-dashboard.md` e `10-dados-negocio.md` foram criadas e concluídas em 2026-10-20. As specs `11-frontend.md` e `12-hardening-deploy.md` ainda não existem; as referências nas fases permanecem marcadas como “a criar na abertura da fase”.
+- As specs `08-documentos.md`, `09-queries-dashboard.md` e `10-dados-negocio.md` foram criadas e concluídas em 2026-10-20; `11-frontend.md` foi concluída em 2026-10-21 e `13-cortina-valor-tecido.md` em 2026-11-26. A spec `12-hardening-deploy.md` ainda não existe; a referência da Fase 12 permanece marcada como “a criar na abertura da fase”. A spec `14-documentos-e-numeracao.md` foi criada como proposta em 2026-11-26 e aguarda validação.
 - O plano anterior previa specs de `04-orcamento-domain.md` a `09-queries-dashboard.md`; a implementação consolidou as Fases 4–7 em `04-orcamentos.md`, e as referências correspondentes já foram ajustadas em ORCAMENTO-48.
 
 ---
@@ -440,6 +441,33 @@ negócio permanece concluído.
 | TECIDO-03 — Regressão e documentação **[x]** | Validar o fluxo completo e atualizar as fontes. | Build, lint, 1095 testes unitários/integração, 86 E2E em PostgreSQL limpo, `prisma validate`/`migrate status`; frontend com typecheck, lint, 713 testes e build; `ARCHITECTURE.md`, `04-orcamentos.md`, `11-frontend.md` e este plano atualizados. |
 
 **Limites:** não há catálogo de material, preço automático por material, campo persistido na cortina, cálculo local nem alteração das regras de desconto, ajuste ou gate de envio.
+
+---
+
+### Iniciativa complementar — Identidade dos documentos e número comercial
+
+**Estado:** ABERTA (proposta em 2026-11-26) — aguardando validação das decisões abertas; nenhuma implementação iniciada.
+
+**Objetivo:** completar dois requisitos de apresentação já presentes nas fontes: a identidade visual dos documentos gerados sob demanda (`PROJECT_SPEC.md` §2.7 e §10.2) e a mudança do prefixo do número comercial (`PROJECT_SPEC.md` §4.3), substituindo `ORÇ-` por um prefixo sem cedilha escolhido pelo produto.
+
+**Contexto:** a UFIN não incluiu a reformulação visual do PDF; ela aparece na UFIN apenas como regressão (UFIN-07). A Fase 8 fechou com aceitação funcional e deixou a finalização visual pendente do PNG da logo (D150). O prefixo `ORÇ-` foi aprovado por D81 em 2026-10-19, que rejeitou `ORC` por contrariar o formato então explícito em `PROJECT_SPEC.md` §4.3; a mudança atual inverte essa decisão e exige atualizar as fontes antes do código.
+
+**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; D350 e D356 aprovadas em 2026-11-26; decisões em aberto: D351 logo, D357 dados existentes e composição visual D352/D353).
+
+| Task | Objetivo e dependências | Critério de conclusão |
+|---|---|---|
+| NUMERO-01 — Decisão e atualização das fontes **[ ]** | Registrar D356 aprovada (`ORC`), validar D357 e atualizar `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` e D81/D82 em `04-orcamentos.md`, com nota de substituição. Sem código. | Fontes normativas atualizadas; prefixo `ORC` registrado; nenhuma decisão aberta no grupo. |
+| NUMERO-02 — Domínio e testes **[ ]** | Atualizar `quote-number.ts` (regex e formatação) e os testes sensíveis ao formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures). Depende de NUMERO-01. | Build, lint e testes unitários verdes; regras de numeração inalteradas; busca e frontend inalterados. |
+| NUMERO-03 — Dados existentes e regressão **[ ]** | Aplicar D357 (backfill de `quotes.quote_number` e `quote_history.details.quoteNumber`, ou recriação do banco), rodar E2E e atualizar o fechamento. Depende de NUMERO-02. | Nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| DOCVIS-01 — Validação e fechamento das decisões visuais **[ ]** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. | Decisões visuais restantes aprovadas e promovidas a `[A]`; nenhuma decisão visual aberta. |
+| DOCVIS-02 — Tema e primitivas de layout **[ ]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
+| DOCVIS-03 — PDF comercial **[ ]** | Aplicar a nova composição mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
+| DOCVIS-04 — Ordem de produção **[ ]** | Aplicar a nova tabela mantendo D169/D171. Depende de DOCVIS-02. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; legibilidade P&B. |
+| DOCVIS-05 — Regressão e aceitação visual **[ ]** | Gates completos, PDFs de amostra para revisão humana e atualização de `08-documentos.md` e da spec 14. Depende de DOCVIS-03 e DOCVIS-04. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
+
+**Dependências:** NUMERO-01 → NUMERO-02 → NUMERO-03; DOCVIS-01 → DOCVIS-02 → DOCVIS-03/DOCVIS-04 → DOCVIS-05. Recomenda-se executar NUMERO primeiro por ser a mudança menor e mecânica, evitando reescrever exemplos de número duas vezes. A iniciativa inteira precede a Fase 12.
+
+**Limites:** não adicionar campos às projeções fechadas; não alterar contratos HTTP, frontend, schema Prisma (o backfill é migração somente de dados) nem as regras de numeração; não reescrever documentos de auditoria históricos.
 
 ---
 
