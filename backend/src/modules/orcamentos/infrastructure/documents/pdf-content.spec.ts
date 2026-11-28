@@ -17,6 +17,7 @@ import {
   BusinessLogoLoader,
   LogoAssetMissingError,
 } from './business-logo-loader.js';
+import { DocumentFontsLoader } from './document-fonts.js';
 import { PdfLibQuoteDocumentRenderer } from './pdf-lib-quote-document-renderer.js';
 
 // D200/D204: these tests render the real file and parse its text. The
@@ -144,7 +145,10 @@ class StubLogoLoader extends BusinessLogoLoader {
 }
 
 function renderer(): PdfLibQuoteDocumentRenderer {
-  return new PdfLibQuoteDocumentRenderer(new StubLogoLoader());
+  return new PdfLibQuoteDocumentRenderer(
+    new StubLogoLoader(),
+    new DocumentFontsLoader(),
+  );
 }
 
 function assertPdfFile(bytes: Uint8Array, totalPages: number): void {
@@ -178,11 +182,12 @@ describe('generated PDF content — commercial quote', () => {
       `Telefone: ${BUSINESS_IDENTITY.phone}`,
       `E-mail: ${BUSINESS_IDENTITY.email}`,
       'CPF/CNPJ: 123.456.789-01',
-      'DADOS DO CLIENTE',
+      'CLIENTE',
       CUSTOMER.name,
-      `Telefone: ${CUSTOMER.phone}`,
+      CUSTOMER.phone,
       'SERVIÇOS',
-      'Sala — Janela principal — Cortina sob medida',
+      'Sala',
+      'Janela principal · Cortina sob medida',
       'VALOR TOTAL DO SERVIÇO',
       formatCurrency(quote.totalCents),
       'Orçamento válido até: 19/11/2026',

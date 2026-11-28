@@ -31,6 +31,7 @@ import { StartProductionUseCase } from './application/use-cases/start-production
 import { UpdateQuoteUseCase } from './application/use-cases/update-quote.use-case.js';
 import { QuoteRepository } from './domain/repositories/quote.repository.js';
 import { BusinessLogoLoader } from './infrastructure/documents/business-logo-loader.js';
+import { DocumentFontsLoader } from './infrastructure/documents/document-fonts.js';
 import { PdfLibQuoteDocumentRenderer } from './infrastructure/documents/pdf-lib-quote-document-renderer.js';
 import { PrismaCustomerEligibility } from './infrastructure/persistence/prisma-customer-eligibility.js';
 import { PrismaDashboardQuery } from './infrastructure/persistence/prisma-dashboard.query.js';
@@ -59,6 +60,7 @@ import { OrcamentosController } from './presentation/orcamentos.controller.js';
       useClass: PdfLibQuoteDocumentRenderer,
     },
     BusinessLogoLoader,
+    DocumentFontsLoader,
     {
       provide: QuoteSearchQueryRepository,
       useClass: PrismaSearchQuotesQuery,

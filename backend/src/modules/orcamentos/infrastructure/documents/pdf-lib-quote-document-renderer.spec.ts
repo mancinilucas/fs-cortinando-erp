@@ -9,6 +9,7 @@ import {
   BusinessLogoLoader,
   LogoAssetMissingError,
 } from './business-logo-loader.js';
+import { DocumentFontsLoader } from './document-fonts.js';
 import { PdfLibQuoteDocumentRenderer } from './pdf-lib-quote-document-renderer.js';
 
 // A minimal transparent PNG used only to exercise image embedding while the
@@ -35,7 +36,10 @@ class StubLogoLoader extends BusinessLogoLoader {
 function createRenderer(
   png: Uint8Array | null = null,
 ): PdfLibQuoteDocumentRenderer {
-  return new PdfLibQuoteDocumentRenderer(new StubLogoLoader(png));
+  return new PdfLibQuoteDocumentRenderer(
+    new StubLogoLoader(png),
+    new DocumentFontsLoader(),
+  );
 }
 
 function projection(
@@ -100,10 +104,11 @@ describe('PdfLibQuoteDocumentRenderer — commercial PDF', () => {
     const markers = [
       'Orçamento nº ORC-2026-015',
       'Cortinando',
-      'DADOS DO CLIENTE',
+      'CLIENTE',
       'Conceição João',
       'SERVIÇOS',
-      'Sala — Janela principal — Cortina sob medida',
+      'Sala',
+      'Janela principal · Cortina sob medida',
       'VALOR TOTAL DO SERVIÇO',
       'R$ 1.234,56',
       'Orçamento válido até: 19/11/2026',
@@ -131,8 +136,10 @@ describe('PdfLibQuoteDocumentRenderer — commercial PDF', () => {
       ),
     );
 
-    expect(text).toContain('Sala — Janela principal — Cortina sob medida');
-    expect(text).toContain('Quarto — Cortina sob medida');
+    expect(text).toContain('Sala');
+    expect(text).toContain('Janela principal · Cortina sob medida');
+    expect(text).toContain('Quarto');
+    expect(text).toContain('Cortina sob medida');
   });
 
   it('renders optional identity fields and formats the business tax id', async () => {
@@ -206,8 +213,9 @@ describe('PdfLibQuoteDocumentRenderer — commercial PDF', () => {
     const text = await extractDrawnText(bytes);
 
     expect(document.getPageCount()).toBeGreaterThan(1);
-    expect(text).toContain('Sala 1 — Cortina sob medida');
-    expect(text).toContain('Sala 70 — Cortina sob medida');
+    expect(text).toContain('Sala 1');
+    expect(text).toContain('Sala 70');
+    expect(text).toContain('Cortina sob medida');
     expect(text).toContain('VALOR TOTAL DO SERVIÇO');
     expect(text).toContain('Orçamento válido até: 19/11/2026');
   });
