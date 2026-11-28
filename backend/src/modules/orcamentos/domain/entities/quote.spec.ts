@@ -72,7 +72,7 @@ describe('Quote', () => {
     expect(quote.id).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );
-    expect(quote.quoteNumber.value).toBe('ORÇ-2026-042');
+    expect(quote.quoteNumber.value).toBe('ORC-2026-042');
     expect(quote.customerId).toBe('6f2b9f2c-3b8c-4e4a-9f2e-1a2b3c4d5e6f');
     expect(quote.status).toBe(QuoteStatus.DRAFT);
     expect(quote.installationAddress).toBe(address);
@@ -95,7 +95,7 @@ describe('Quote', () => {
     quote.updateEditableData({ notes: 'Alterado' });
 
     expect(quote.customerId).toBe('6f2b9f2c-3b8c-4e4a-9f2e-1a2b3c4d5e6f');
-    expect(quote.quoteNumber.value).toBe('ORÇ-2026-042');
+    expect(quote.quoteNumber.value).toBe('ORC-2026-042');
   });
 
   it('calculates the totals in the documented order', () => {

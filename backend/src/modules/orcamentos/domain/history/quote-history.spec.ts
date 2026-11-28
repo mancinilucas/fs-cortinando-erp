@@ -10,8 +10,8 @@ const later = new Date('2026-11-19T12:00:00.000Z');
 
 describe('Quote history details', () => {
   it('builds the QUOTE_CREATED payload', () => {
-    expect(QuoteHistoryDetails.created('ORÇ-2026-001')).toEqual({
-      quoteNumber: 'ORÇ-2026-001',
+    expect(QuoteHistoryDetails.created('ORC-2026-001')).toEqual({
+      quoteNumber: 'ORC-2026-001',
     });
   });
 
@@ -113,7 +113,7 @@ describe('Quote history details', () => {
       { type: 'SERVICE_COMPLETED' },
       {
         type: 'QUOTE_CREATED',
-        details: { quoteNumber: 'ORÇ-2026-001' },
+        details: { quoteNumber: 'ORC-2026-001' },
       },
       {
         type: 'QUOTE_SENT',

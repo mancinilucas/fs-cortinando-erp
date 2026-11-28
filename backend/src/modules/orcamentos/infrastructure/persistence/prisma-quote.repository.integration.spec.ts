@@ -20,7 +20,7 @@ describe('PrismaQuoteRepository integration — loading', () => {
     quoteCounter += 1;
 
     // Reserved year; parallel integration specs use disjoint ranges.
-    return `ORÇ-2001-${String(quoteCounter).padStart(3, '0')}`;
+    return `ORC-2001-${String(quoteCounter).padStart(3, '0')}`;
   }
 
   function quoteData(
@@ -238,7 +238,7 @@ describe('PrismaQuoteRepository integration — loading', () => {
           create: [
             {
               eventType: 'QUOTE_CREATED',
-              details: { quoteNumber: 'ORÇ-2001-001' },
+              details: { quoteNumber: 'ORC-2001-001' },
             },
           ],
         },

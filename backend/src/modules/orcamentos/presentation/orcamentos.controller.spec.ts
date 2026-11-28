@@ -122,7 +122,7 @@ function sampleDetail(
 ): QuoteDetailView {
   return {
     id: QUOTE_ID,
-    quoteNumber: 'ORÇ-2026-0001',
+    quoteNumber: 'ORC-2026-0001',
     customerId: CUSTOMER_ID,
     status: QuoteStatus.SENT,
     notes: 'Cliente preferencial',
@@ -203,7 +203,7 @@ function sampleDetail(
 
 const DETAIL_BODY = {
   id: QUOTE_ID,
-  quoteNumber: 'ORÇ-2026-0001',
+  quoteNumber: 'ORC-2026-0001',
   customerId: CUSTOMER_ID,
   status: 'SENT',
   notes: 'Cliente preferencial',
@@ -281,7 +281,7 @@ function sampleSummary(
 ): QuoteSummaryView {
   return {
     id: QUOTE_ID,
-    quoteNumber: 'ORÇ-2026-0001',
+    quoteNumber: 'ORC-2026-0001',
     customer: { id: CUSTOMER_ID, name: 'Maria Silva' },
     status: QuoteStatus.SENT,
     expired: false,
@@ -295,7 +295,7 @@ function sampleSummary(
 
 const SUMMARY_BODY = {
   id: QUOTE_ID,
-  quoteNumber: 'ORÇ-2026-0001',
+  quoteNumber: 'ORC-2026-0001',
   customer: { id: CUSTOMER_ID, name: 'Maria Silva' },
   status: 'SENT',
   expired: false,
@@ -310,7 +310,7 @@ function sampleInstallation(
 ): InstallationListItem {
   return {
     quoteId: QUOTE_ID,
-    quoteNumber: 'ORÇ-2026-0001',
+    quoteNumber: 'ORC-2026-0001',
     customerName: 'Maria Silva',
     scheduledInstallationAt: new Date('2026-10-25T09:00:00.000Z'),
     status: QuoteStatus.CONFIRMED,
@@ -685,7 +685,7 @@ describe('OrcamentosController (HTTP)', () => {
         upcomingInstallations: [
           {
             quoteId: QUOTE_ID,
-            quoteNumber: 'ORÇ-2026-0001',
+            quoteNumber: 'ORC-2026-0001',
             customerName: 'Maria Silva',
             scheduledInstallationAt: '2026-10-25T09:00:00.000Z',
             status: 'CONFIRMED',
@@ -694,7 +694,7 @@ describe('OrcamentosController (HTTP)', () => {
         weeklyInstallations: [
           {
             quoteId: CURTAIN_ID,
-            quoteNumber: 'ORÇ-2026-0001',
+            quoteNumber: 'ORC-2026-0001',
             customerName: 'Maria Silva',
             scheduledInstallationAt: '2026-10-25T09:00:00.000Z',
             status: 'IN_PRODUCTION',
@@ -703,7 +703,7 @@ describe('OrcamentosController (HTTP)', () => {
         overdueInstallations: [
           {
             quoteId: COMPONENT_ID,
-            quoteNumber: 'ORÇ-2026-0001',
+            quoteNumber: 'ORC-2026-0001',
             customerName: 'Maria Silva',
             scheduledInstallationAt: '2026-10-25T09:00:00.000Z',
             status: 'CONFIRMED',
@@ -1219,7 +1219,7 @@ describe('OrcamentosController (HTTP)', () => {
           id: HISTORY_ID,
           eventType: 'QUOTE_CREATED',
           occurredAt: new Date('2026-10-19T12:00:00.000Z'),
-          details: { quoteNumber: 'ORÇ-2026-0001' },
+          details: { quoteNumber: 'ORC-2026-0001' },
         },
         {
           id: '66666666-6666-4666-8666-666666666666',
@@ -1241,7 +1241,7 @@ describe('OrcamentosController (HTTP)', () => {
           id: HISTORY_ID,
           eventType: 'QUOTE_CREATED',
           occurredAt: '2026-10-19T12:00:00.000Z',
-          details: { quoteNumber: 'ORÇ-2026-0001' },
+          details: { quoteNumber: 'ORC-2026-0001' },
         },
         {
           id: '66666666-6666-4666-8666-666666666666',
@@ -1269,16 +1269,12 @@ describe('OrcamentosController (HTTP)', () => {
       {
         route: 'pdf',
         mock: mocks.commercialPdf,
-        disposition:
-          'inline; filename="orcamento-ORC-2026-0001.pdf"; ' +
-          "filename*=UTF-8''orcamento-OR%C3%87-2026-0001.pdf",
+        disposition: 'inline; filename="orcamento-ORC-2026-0001.pdf"',
       },
       {
         route: 'ordem-producao',
         mock: mocks.productionOrder,
-        disposition:
-          'inline; filename="ordem-de-producao-ORC-2026-0001.pdf"; ' +
-          "filename*=UTF-8''ordem-de-producao-OR%C3%87-2026-0001.pdf",
+        disposition: 'inline; filename="ordem-de-producao-ORC-2026-0001.pdf"',
       },
     ] as const;
 

@@ -1,8 +1,8 @@
-// Canonical commercial quote number: ORÇ-AAAA-NNN.
+// Canonical commercial quote number: ORC-AAAA-NNN.
 // The VO validates and exposes the value; persistence, locking and the clock
 // stay outside the domain.
 
-const QUOTE_NUMBER_PATTERN = /^ORÇ-(\d{4})-(\d{3,})$/;
+const QUOTE_NUMBER_PATTERN = /^ORC-(\d{4})-(\d{3,})$/;
 const COMMERCIAL_TIME_ZONE = 'America/Sao_Paulo';
 const MIN_SEQUENCE = 1;
 const MAX_SEQUENCE = 2_147_483_647;
@@ -49,7 +49,7 @@ export function formatQuoteNumber(year: number, sequence: number): string {
   assertYear(year);
   assertSequence(sequence);
 
-  return `ORÇ-${String(year).padStart(4, '0')}-${String(sequence).padStart(3, '0')}`;
+  return `ORC-${String(year).padStart(4, '0')}-${String(sequence).padStart(3, '0')}`;
 }
 
 // The commercial year is the calendar year in America/Sao_Paulo. This helper

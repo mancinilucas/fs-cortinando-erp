@@ -82,7 +82,7 @@ describe('PrismaQuoteSequence integration', () => {
   });
 
   it('keeps the unique constraint as the final defense', async () => {
-    const quoteNumber = `ORÇ-${year}-9999`;
+    const quoteNumber = `ORC-${year}-9999`;
     const customer = await prisma.customer.create({
       data: {
         name: `Sequence Test ${randomUUID()}`,

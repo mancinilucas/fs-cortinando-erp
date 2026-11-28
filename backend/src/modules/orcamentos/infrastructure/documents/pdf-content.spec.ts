@@ -173,7 +173,7 @@ describe('generated PDF content — commercial quote', () => {
 
     for (const expected of [
       'ORÇAMENTO',
-      'Orçamento nº ORÇ-2026-001',
+      'Orçamento nº ORC-2026-001',
       BUSINESS_IDENTITY.commercialNameOrConsultant,
       `Telefone: ${BUSINESS_IDENTITY.phone}`,
       `E-mail: ${BUSINESS_IDENTITY.email}`,
@@ -283,7 +283,7 @@ describe('generated PDF content — production order', () => {
 
     for (const expected of [
       'ORDEM DE PRODUÇÃO',
-      'Orçamento nº ORÇ-2026-001',
+      'Orçamento nº ORC-2026-001',
       'Cortina',
       'Ambiente',
       'Descrição',

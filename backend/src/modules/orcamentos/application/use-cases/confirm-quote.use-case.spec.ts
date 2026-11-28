@@ -46,7 +46,7 @@ describe('ConfirmQuoteUseCase integration', () => {
   function nextQuoteNumber(): string {
     quoteCounter += 1;
 
-    return `ORÇ-${year}-${String(quoteCounter).padStart(3, '0')}`;
+    return `ORC-${year}-${String(quoteCounter).padStart(3, '0')}`;
   }
 
   async function seedQuote(input: {

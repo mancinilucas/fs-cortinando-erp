@@ -1,6 +1,6 @@
 # Fase complementar — Identidade dos documentos e número comercial
 
-**Status:** DECISÕES APROVADAS em 2026-11-28; NUMERO-01 concluída em 2026-11-28; implementação pendente (NUMERO-02..03 e DOCVIS-02..05). D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
+**Status:** DECISÕES APROVADAS em 2026-11-28; NUMERO-01 e NUMERO-02 concluídas em 2026-11-28; NUMERO-03 pendente de recriação da homologação; DOCVIS-02..05 pendentes. D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
 **Fontes de verdade:** `PROJECT_SPEC.md` §2.7, §4.3, §10.2–§10.4, §10.6, §11, §14.2; `ARCHITECTURE.md` §16; `docs/development/08-documentos.md` D143–D209; `docs/development/04-orcamentos.md` D81–D82; `docs/development/11-frontend-visual.md` UI-01–UI-04.
 **Relação com a UFIN:** esta iniciativa **não** faz parte da UFIN, encerrada em UFIN-07. A UFIN tocou o PDF apenas como regressão (`backend/test/financial-composition-regression.e2e-spec.ts`); não alterou layout, tipografia nem o formato do número.
 **Relação com a Fase 12:** esta iniciativa **não** faz parte do hardening/deploy. Ela completa requisitos de apresentação já presentes em `PROJECT_SPEC.md` §4.3 e §10.2.
@@ -244,8 +244,8 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
 | **NUMERO-01 — Decisão e atualização das fontes (CONCLUÍDA em 2026-11-28)** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e executar D358. | `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` §12 e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
-| **NUMERO-02 — Domínio e testes** | Atualizar `quote-number.ts` (regex e formatação) e os testes de formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures sensíveis ao formato). Depende de NUMERO-01. | Build, lint e testes unitários verdes; nenhuma regra de numeração alterada; busca e frontend inalterados. |
-| **NUMERO-03 — Dados de teste e regressão** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. | Bancos recriados; nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| **NUMERO-02 — Domínio e testes (CONCLUÍDA em 2026-11-28)** | Atualizar `quote-number.ts` (regex e formatação) e os testes de formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures sensíveis ao formato). Depende de NUMERO-01. | Concluída: build, lint, 96 arquivos/1095 testes e 10 arquivos/86 E2E verdes em PostgreSQL local; nenhuma regra de numeração alterada; busca e frontend inalterados. |
+| **NUMERO-03 — Dados de teste e regressão** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. O banco local de desenvolvimento já foi limpo e os E2E passaram em 2026-11-28; falta a recriação da homologação. | Bancos recriados; nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
 
 ---
 
@@ -295,7 +295,7 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 | D356 | **Aprovada em 2026-11-26:** `ORC`. |
 | D357 | **Aprovada em 2026-11-28:** recriar os dados de teste de dev e homologação; sem backfill. |
 
-Nenhuma decisão aberta. A implementação segue com NUMERO-02.
+Nenhuma decisão aberta. NUMERO-01 e NUMERO-02 concluídas; NUMERO-03 pendente de recriação da homologação.
 
 ---
 

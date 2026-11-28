@@ -292,34 +292,34 @@ function expectRejected(operation: () => unknown): void {
 
 describe('QuoteNumber (D81/D82)', () => {
   it('formats the canonical number with three-digit padding', () => {
-    expect(formatQuoteNumber(2026, 1)).toBe('ORÇ-2026-001');
-    expect(formatQuoteNumber(2026, 42)).toBe('ORÇ-2026-042');
-    expect(formatQuoteNumber(2026, 1_000)).toBe('ORÇ-2026-1000');
+    expect(formatQuoteNumber(2026, 1)).toBe('ORC-2026-001');
+    expect(formatQuoteNumber(2026, 42)).toBe('ORC-2026-042');
+    expect(formatQuoteNumber(2026, 1_000)).toBe('ORC-2026-1000');
   });
 
   it('exposes year and sequence and compares by value', () => {
     const number = QuoteNumber.create(2026, 7);
 
-    expect(number.value).toBe('ORÇ-2026-007');
+    expect(number.value).toBe('ORC-2026-007');
     expect(number.year).toBe(2026);
     expect(number.sequence).toBe(7);
-    expect(number.toString()).toBe('ORÇ-2026-007');
+    expect(number.toString()).toBe('ORC-2026-007');
     expect(number.equals(QuoteNumber.create(2026, 7))).toBe(true);
     expect(number.equals(QuoteNumber.create(2026, 8))).toBe(false);
   });
 
   it('parses the canonical format only', () => {
-    expect(QuoteNumber.parse('ORÇ-2026-001').sequence).toBe(1);
-    expect(QuoteNumber.parse('ORÇ-2026-1000').year).toBe(2026);
+    expect(QuoteNumber.parse('ORC-2026-001').sequence).toBe(1);
+    expect(QuoteNumber.parse('ORC-2026-1000').year).toBe(2026);
 
     for (const invalid of [
-      'ORC-2026-001',
+      'ORÇ-2026-001',
       'orç-2026-001',
-      'ORÇ-26-001',
-      'ORÇ-2026-01',
-      'ORÇ-2026-001 ',
-      ' ORÇ-2026-001',
-      'ORÇ-2026-000',
+      'ORC-26-001',
+      'ORC-2026-01',
+      'ORC-2026-001 ',
+      ' ORC-2026-001',
+      'ORC-2026-000',
     ]) {
       expect(() => QuoteNumber.parse(invalid)).toThrow(Error);
     }
@@ -842,7 +842,7 @@ describe('Quote creation and boundary (D76/D78/D79)', () => {
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
     );
     expect(quote.customerId).toBe(CUSTOMER_ID);
-    expect(quote.quoteNumber.value).toBe('ORÇ-2026-001');
+    expect(quote.quoteNumber.value).toBe('ORC-2026-001');
     expect(quote.createdAt).toBe(CREATED_AT);
     expect(quote.updatedAt).toBe(CREATED_AT);
     expect(quote.firstSentAt).toBeNull();
@@ -1791,8 +1791,8 @@ describe('draft deletion guard (D110)', () => {
 
 describe('history details (D109)', () => {
   it('builds the creation and first-send payloads', () => {
-    expect(QuoteHistoryDetails.created('ORÇ-2026-001')).toEqual({
-      quoteNumber: 'ORÇ-2026-001',
+    expect(QuoteHistoryDetails.created('ORC-2026-001')).toEqual({
+      quoteNumber: 'ORC-2026-001',
     });
     expect(QuoteHistoryDetails.sent(LATER)).toEqual({
       validUntil: '2026-11-18T12:00:00.000Z',

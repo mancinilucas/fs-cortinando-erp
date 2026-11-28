@@ -42,7 +42,7 @@ function projection(
   overrides: Partial<CommercialPdfProjection> = {},
 ): CommercialPdfProjection {
   return {
-    quoteNumber: 'ORÇ-2026-015',
+    quoteNumber: 'ORC-2026-015',
     businessIdentity: {
       commercialNameOrConsultant: 'Cortinando',
       phone: '(11) 99999-9999',
@@ -98,7 +98,7 @@ describe('PdfLibQuoteDocumentRenderer — commercial PDF', () => {
       await createRenderer().renderCommercialPdf(projection()),
     );
     const markers = [
-      'Orçamento nº ORÇ-2026-015',
+      'Orçamento nº ORC-2026-015',
       'Cortinando',
       'DADOS DO CLIENTE',
       'Conceição João',
@@ -289,7 +289,7 @@ describe('PdfLibQuoteDocumentRenderer — production order', () => {
       }),
     ],
   ): ProductionOrderProjection {
-    return { quoteNumber: 'ORÇ-2026-016', curtains };
+    return { quoteNumber: 'ORC-2026-016', curtains };
   }
 
   it('renders a valid A4 PDF without logo or business identity', async () => {
@@ -311,7 +311,7 @@ describe('PdfLibQuoteDocumentRenderer — production order', () => {
     );
 
     expect(text).toContain('ORDEM DE PRODUÇÃO');
-    expect(text).toContain('Orçamento nº ORÇ-2026-016');
+    expect(text).toContain('Orçamento nº ORC-2026-016');
 
     for (const header of [
       'Cortina',

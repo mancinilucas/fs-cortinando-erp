@@ -29,7 +29,7 @@ describe('PrismaQuoteRepository integration — persistence', () => {
 
   function nextQuoteNumber(): string {
     // Reserved year; parallel integration specs use disjoint ranges.
-    return `ORÇ-2003-${randomInt(100_000_000, 1_000_000_000)}`;
+    return `ORC-2003-${randomInt(100_000_000, 1_000_000_000)}`;
   }
 
   function editedEvent(): QuoteHistoryEventDraft {

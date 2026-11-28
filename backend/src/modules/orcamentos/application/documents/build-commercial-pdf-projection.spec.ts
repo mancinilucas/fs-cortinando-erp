@@ -98,7 +98,7 @@ describe('toCommercialPdfProjection', () => {
   it('builds the quote number, full business identity and customer contact', () => {
     const projection = build(makeQuote());
 
-    expect(projection.quoteNumber).toBe('ORÇ-2026-001');
+    expect(projection.quoteNumber).toBe('ORC-2026-001');
     expect(projection.businessIdentity).toEqual(BUSINESS_IDENTITY);
     expect(projection.customer).toEqual({
       name: 'Maria Silva',

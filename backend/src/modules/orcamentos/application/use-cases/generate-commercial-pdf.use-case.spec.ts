@@ -231,7 +231,7 @@ describe('GenerateCommercialPdfUseCase', () => {
 
     expect(history.appends).toHaveLength(0);
     expect(renderer.projection).toMatchObject({
-      quoteNumber: 'ORÇ-2026-007',
+      quoteNumber: 'ORC-2026-007',
       businessIdentity: {
         commercialNameOrConsultant: 'Cortinando',
         phone: '(11) 99999-9999',

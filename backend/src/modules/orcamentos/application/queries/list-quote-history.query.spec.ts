@@ -18,7 +18,7 @@ describe('ListQuoteHistoryQuery integration', () => {
     await prisma.quote.create({
       data: {
         id,
-        quoteNumber: `ORÇ-${year}-001`,
+        quoteNumber: `ORC-${year}-001`,
         customerId,
         status: 'CONFIRMED',
       },
@@ -67,7 +67,7 @@ describe('ListQuoteHistoryQuery integration', () => {
         quoteId,
         eventType: 'QUOTE_CREATED',
         occurredAt: firstAt,
-        details: { quoteNumber: `ORÇ-${year}-001` },
+        details: { quoteNumber: `ORC-${year}-001` },
       },
     });
     const edited = await prisma.quoteHistory.create({
@@ -128,7 +128,7 @@ describe('ListQuoteHistoryQuery integration', () => {
       thirdAt,
     ]);
     expect(entries.find((entry) => entry.id === created.id)?.details).toEqual({
-      quoteNumber: `ORÇ-${year}-001`,
+      quoteNumber: `ORC-${year}-001`,
     });
     expect(entries.find((entry) => entry.id === edited.id)?.details).toEqual({
       changes: [],

@@ -48,7 +48,7 @@ A numeração histórica das fases é preservada; a ordem de execução recomend
 - [x] Fase 11 — Frontend (concluída em 2026-10-21; fechamento em `11-frontend.md`, FRONTEND-32).
 - [ ] Fase 12 — Hardening e entrega.
 
-**Próxima task esperada:** executar NUMERO-02 e NUMERO-03 (prefixo `ORC` no domínio e recriação dos dados de teste), seguidos de DOCVIS-02..05; em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
+**Próxima task esperada:** concluir NUMERO-03 com a recriação da base de homologação e, em seguida, executar DOCVIS-02..05; depois, abrir a Fase 12 — Hardening e entrega, em rodada própria.
 
 A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima etapa planejada é a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12, em rodada própria.
 
@@ -446,7 +446,7 @@ negócio permanece concluído.
 
 ### Iniciativa complementar — Identidade dos documentos e número comercial
 
-**Estado:** EM ANDAMENTO — decisões aprovadas em 2026-11-26/2026-11-28; NUMERO-01 concluída em 2026-11-28.
+**Estado:** EM ANDAMENTO — decisões aprovadas em 2026-11-26/2026-11-28; NUMERO-01 e NUMERO-02 concluídas em 2026-11-28; NUMERO-03 pendente de recriação da homologação.
 
 **Objetivo:** completar dois requisitos de apresentação já presentes nas fontes: a identidade visual dos documentos gerados sob demanda (`PROJECT_SPEC.md` §2.7 e §10.2) e a mudança do prefixo do número comercial (`PROJECT_SPEC.md` §4.3), substituindo `ORÇ-` por um prefixo sem cedilha escolhido pelo produto.
 
@@ -457,8 +457,8 @@ negócio permanece concluído.
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
 | NUMERO-01 — Decisão e atualização das fontes **[x]** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e atualizar `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` e D81/D82 em `04-orcamentos.md`, com nota de substituição. Sem código. Concluída em 2026-11-28. | Fontes normativas atualizadas; prefixo `ORC` registrado; nenhuma decisão aberta no grupo. |
-| NUMERO-02 — Domínio e testes **[ ]** | Atualizar `quote-number.ts` (regex e formatação) e os testes sensíveis ao formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures). Depende de NUMERO-01. | Build, lint e testes unitários verdes; regras de numeração inalteradas; busca e frontend inalterados. |
-| NUMERO-03 — Dados de teste e regressão **[ ]** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar o fechamento. Depende de NUMERO-02. | Bancos recriados; nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| NUMERO-02 — Domínio e testes **[x]** | Atualizar `quote-number.ts` (regex e formatação) e os testes sensíveis ao formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures). Depende de NUMERO-01. Concluída em 2026-11-28: build, lint, 96 arquivos/1095 testes e 10 arquivos/86 E2E verdes em PostgreSQL local. | Build, lint e testes unitários verdes; regras de numeração inalteradas; busca e frontend inalterados. |
+| NUMERO-03 — Dados de teste e regressão **[ ]** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar o fechamento. Depende de NUMERO-02. O banco local de desenvolvimento já foi limpo e os E2E passaram em 2026-11-28; falta a recriação da homologação. | Bancos recriados; nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
 | DOCVIS-01 — Validação e fechamento das decisões visuais **[x]** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. Concluída em 2026-11-28; logo incorporada em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png`. | Decisões visuais aprovadas e promovidas a `[A]`; asset incorporado ao repositório. |
 | DOCVIS-02 — Tema e primitivas de layout **[ ]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
 | DOCVIS-03 — PDF comercial **[ ]** | Aplicar a nova composição mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
