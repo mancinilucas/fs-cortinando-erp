@@ -1,6 +1,6 @@
 # Fase complementar — Identidade dos documentos e número comercial
 
-**Status:** IMPLEMENTAÇÃO CONCLUÍDA em 2026-11-28, exceto a aceitação visual do DOCVIS-05. NUMERO-01..03 e DOCVIS-01..04 concluídas; gates verdes. D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
+**Status:** CONCLUÍDA em 2026-11-28. NUMERO-01..03 e DOCVIS-01..05 concluídas; gates verdes e aceitação visual aprovada. D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
 **Fontes de verdade:** `PROJECT_SPEC.md` §2.7, §4.3, §10.2–§10.4, §10.6, §11, §14.2; `ARCHITECTURE.md` §16; `docs/development/08-documentos.md` D143–D209; `docs/development/04-orcamentos.md` D81–D82; `docs/development/11-frontend-visual.md` UI-01–UI-04.
 **Relação com a UFIN:** esta iniciativa **não** faz parte da UFIN, encerrada em UFIN-07. A UFIN tocou o PDF apenas como regressão (`backend/test/financial-composition-regression.e2e-spec.ts`); não alterou layout, tipografia nem o formato do número.
 **Relação com a Fase 12:** esta iniciativa **não** faz parte do hardening/deploy. Ela completa requisitos de apresentação já presentes em `PROJECT_SPEC.md` §4.3 e §10.2.
@@ -237,7 +237,7 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 | **DOCVIS-02 — Tema e primitivas de layout (CONCLUÍDA em 2026-11-28)** | Criar `document-theme.ts` e os helpers de layout no renderer; preservar `DocumentWriter`, `wrapText` e paginação. | Concluída: tokens, fontes Montserrat/Playfair via `@pdf-lib/fontkit`, loader e cópia no build; testes de quebra e paginação preservados. |
 | **DOCVIS-03 — PDF comercial (CONCLUÍDA em 2026-11-28)** | Aplicar D352 mantendo D159/D160–D168. | Concluída: testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e pt-BR verificados; fixture base continua em uma página. |
 | **DOCVIS-04 — Ordem de produção (CONCLUÍDA em 2026-11-28)** | Aplicar D353 mantendo D169/D171. | Concluída: testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; tabela legível em P&B. |
-| **DOCVIS-05 — Regressão e aceitação visual** | Gates completos, PDFs de amostra para revisão humana, atualização de `08-documentos.md` e `14-documentos-e-numeracao.md`. Gates e docs concluídos em 2026-11-28; falta a aceitação visual humana. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
+| **DOCVIS-05 — Regressão e aceitação visual (CONCLUÍDA em 2026-11-28)** | Gates completos, PDFs de amostra para revisão humana, atualização de `08-documentos.md` e `14-documentos-e-numeracao.md`. | Concluída: `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; docs atualizados; amostras aprovadas em 2026-11-28. |
 
 ### 5.2 Prefixo do número comercial
 
@@ -295,15 +295,14 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 | D356 | **Aprovada em 2026-11-26:** `ORC`. |
 | D357 | **Aprovada em 2026-11-28:** recriar os dados de teste de dev e homologação; sem backfill. |
 
-Nenhuma decisão aberta. NUMERO-01..03 e DOCVIS-01..04 concluídas; DOCVIS-05 aguarda aceitação visual.
+Nenhuma decisão aberta. NUMERO-01..03 e DOCVIS-01..05 concluídas; iniciativa encerrada.
 
 ---
 
 ## 10. Fechamento
 
-**Fechamento parcial (2026-11-28):** NUMERO-01..03 e DOCVIS-01..04 concluídas.
+**Fechamento (2026-11-28):** NUMERO-01..03 e DOCVIS-01..05 concluídas.
 
 - **Gates:** `pnpm build`, `pnpm lint`, `pnpm test` (97 arquivos, 1097 testes), `pnpm test:e2e` (10 arquivos, 86 testes), `npx prisma validate` e `npx prisma migrate status` aprovados em PostgreSQL local.
 - **Dados:** banco local limpo e homologação recriada (D357); nenhuma linha com prefixo antigo.
-- **Visual:** PDFs de amostra gerados com o PNG real da logo; composição aprovada em 2026-11-28 (D352/D353).
-- **Pendente:** aceitação visual humana do resultado renderizado (DOCVIS-05).
+- **Visual:** PDFs de amostra gerados com o PNG real da logo; composição e amostras aprovadas em 2026-11-28 (D352/D353, DOCVIS-05).

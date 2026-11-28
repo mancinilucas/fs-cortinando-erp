@@ -48,13 +48,13 @@ A numeração histórica das fases é preservada; a ordem de execução recomend
 - [x] Fase 11 — Frontend (concluída em 2026-10-21; fechamento em `11-frontend.md`, FRONTEND-32).
 - [ ] Fase 12 — Hardening e entrega.
 
-**Próxima task esperada:** registrar a aceitação visual do DOCVIS-05 e, em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
+**Próxima task esperada:** abrir a Fase 12 — Hardening e entrega, em rodada própria.
 
-A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima etapa planejada é a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12, em rodada própria.
+A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a iniciativa complementar de identidade dos documentos e número comercial foi concluída em 2026-11-28; a próxima etapa é a Fase 12, em rodada própria.
 
-A iniciativa complementar **Unificação da composição financeira** foi incorporada à seção 3 sem reclassificar as fases concluídas. UFIN-01 a UFIN-07 estão concluídas e a iniciativa está encerrada. Com isso, a próxima etapa planejada do projeto passou a ser a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12 — Hardening e entrega, em rodada própria.
+A iniciativa complementar **Unificação da composição financeira** foi incorporada à seção 3 sem reclassificar as fases concluídas. UFIN-01 a UFIN-07 estão concluídas e a iniciativa está encerrada. Com isso, a iniciativa complementar de identidade dos documentos e número comercial foi executada e concluída em 2026-11-28; a Fase 12 — Hardening e entrega é a próxima etapa, em rodada própria.
 
-A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída em 2026-11-26 (TECIDO-01 a TECIDO-03) e não reclassifica fases anteriores. Ela completa o requisito de `PROJECT_SPEC.md` §2.3/§7.3 que não fazia parte da UFIN e estava implementado apenas parcialmente na Fase 11. A Fase 12 permanece a fase funcional seguinte, após a iniciativa complementar de identidade dos documentos e número comercial registrada em §3.
+A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída em 2026-11-26 (TECIDO-01 a TECIDO-03) e não reclassifica fases anteriores. Ela completa o requisito de `PROJECT_SPEC.md` §2.3/§7.3 que não fazia parte da UFIN e estava implementado apenas parcialmente na Fase 11. A iniciativa complementar de identidade dos documentos e número comercial foi concluída em 2026-11-28; a Fase 12 é a próxima etapa.
 
 ### 2.3 Classificação das fases
 
@@ -111,7 +111,7 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 | 2 | Fase 8 — Documentos | O PDF comercial consome os dados da Fase 10; a ordem de produção depende apenas do núcleo de Orçamento. Ambos são gerados sob demanda e não persistidos (`ARCHITECTURE.md` §16). **Concluída em 2026-10-20.** |
 | 3 | Fase 9 — Dashboard e consultas restantes | Lê dados já produzidos pelo núcleo de Orçamento e não depende de documentos. A posição após a Fase 8 segue a ordem de entrega definida neste plano; não há dependência técnica. **Concluída em 2026-10-20.** |
 | 4 | Fase 11 — Frontend | Deve ser construído sobre contratos backend estáveis, incluindo documentos, dashboard e dados do negócio. **Concluída em 2026-10-21.** |
-| 5 | Iniciativa complementar — Identidade dos documentos e número comercial | Reformulação visual dos PDFs e mudança do prefixo do número comercial; decisões aprovadas em 2026-11-26/2026-11-28, implementação em andamento. |
+| 5 | Iniciativa complementar — Identidade dos documentos e número comercial | Reformulação visual dos PDFs e mudança do prefixo do número comercial; decisões aprovadas e implementação concluída em 2026-11-28, com aceitação visual aprovada. |
 | 6 | Fase 12 — Hardening e entrega | Revisão final, configuração de produção, backup, deploy e smoke tests exigem o escopo funcional e o frontend concluídos. |
 
 Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes não fixam sequência de implementação, e a antecipação da Fase 10 apenas satisfaz a exigência de identidade do negócio no PDF. A numeração histórica das fases permanece inalterada.
@@ -446,13 +446,13 @@ quando foi incorporado e o layout dos documentos foi revisado pela iniciativa
 
 ### Iniciativa complementar — Identidade dos documentos e número comercial
 
-**Estado:** EM ANDAMENTO — NUMERO-01..03 e DOCVIS-01..04 concluídas em 2026-11-28; DOCVIS-05 aguardando aceitação visual.
+**Estado:** CONCLUÍDA em 2026-11-28 — NUMERO-01..03 e DOCVIS-01..05 concluídas; aceitação visual aprovada.
 
 **Objetivo:** completar dois requisitos de apresentação já presentes nas fontes: a identidade visual dos documentos gerados sob demanda (`PROJECT_SPEC.md` §2.7 e §10.2) e a mudança do prefixo do número comercial (`PROJECT_SPEC.md` §4.3), substituindo `ORÇ-` por um prefixo sem cedilha escolhido pelo produto.
 
 **Contexto:** a UFIN não incluiu a reformulação visual do PDF; ela aparece na UFIN apenas como regressão (UFIN-07). A Fase 8 fechou com aceitação funcional e deixou a finalização visual pendente do PNG da logo (D150). O prefixo `ORÇ-` foi aprovado por D81 em 2026-10-19, que rejeitou `ORC` por contrariar o formato então explícito em `PROJECT_SPEC.md` §4.3; a mudança atual inverte essa decisão e exige atualizar as fontes antes do código.
 
-**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; todas as decisões aprovadas em 2026-11-26/2026-11-28; implementação concluída, exceto aceitação visual).
+**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; todas as decisões aprovadas em 2026-11-26/2026-11-28; implementação e aceitação visual concluídas).
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
@@ -463,7 +463,7 @@ quando foi incorporado e o layout dos documentos foi revisado pela iniciativa
 | DOCVIS-02 — Tema e primitivas de layout **[x]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Concluída em 2026-11-28: tokens, fontes Montserrat/Playfair via fontkit, loader e cópia no build. | Build e lint verdes; testes de quebra e paginação preservados. |
 | DOCVIS-03 — PDF comercial **[x]** | Aplicar a nova composição mantendo D159/D160–D168. Concluída em 2026-11-28. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
 | DOCVIS-04 — Ordem de produção **[x]** | Aplicar a nova tabela mantendo D169/D171. Concluída em 2026-11-28. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página. |
-| DOCVIS-05 — Regressão e aceitação visual **[ ]** | Gates completos, PDFs de amostra para revisão humana e atualização de `08-documentos.md` e da spec 14. Gates verdes e amostras geradas em 2026-11-28; falta a aceitação visual humana. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
+| DOCVIS-05 — Regressão e aceitação visual **[x]** | Gates completos, PDFs de amostra para revisão humana e atualização de `08-documentos.md` e da spec 14. Concluída em 2026-11-28; amostras aprovadas. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
 
 **Dependências:** NUMERO-01 → NUMERO-02 → NUMERO-03; DOCVIS-01 → DOCVIS-02 → DOCVIS-03/DOCVIS-04 → DOCVIS-05. Recomenda-se executar NUMERO primeiro por ser a mudança menor e mecânica, evitando reescrever exemplos de número duas vezes. A iniciativa inteira precede a Fase 12.
 

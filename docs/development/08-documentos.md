@@ -4,7 +4,7 @@
 **Decisões:** D143–D209.
 **Implementação:** concluída em 2026-10-20; evidências e gates em “Fechamento da fase (DOCUMENTOS-21)” ao final.
 **Auditoria de origem:** `docs/development/08-documentos-audit.md` (DOCUMENTOS-01).
-**Pendência operacional:** encerrada em 2026-11-28. O PNG real da logo (D150) foi fornecido e incorporado ao backend; o layout dos dois documentos foi revisado na iniciativa `14-documentos-e-numeracao.md` (DOCVIS-02..04, D349–D354).
+**Pendência operacional:** encerrada em 2026-11-28. O PNG real da logo (D150) foi fornecido e incorporado ao backend; o layout dos dois documentos foi revisado na iniciativa `14-documentos-e-numeracao.md` (DOCVIS-02..04, D349–D354) e as amostras foram aprovadas (DOCVIS-05).
 
 > Esta spec fecha as decisões técnicas, funcionais e de contrato da Fase 8. Todas as decisões propostas ou que exigiam validação humana foram **aprovadas em 2026-10-20**. A implementação está autorizada e segue a decomposição definitiva `DOCUMENTOS-03…21` (seção 13); o asset PNG da logo foi fornecido em 2026-11-28.
 
