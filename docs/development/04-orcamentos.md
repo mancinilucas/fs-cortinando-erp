@@ -190,11 +190,11 @@ Identificadores de código, nomes de classes, colunas, tabelas, enums e campos J
 
 #### D81 — Formato, ano comercial e padding do número [A]
 
-Decisão aprovada em 2026-10-19:
+Decisão aprovada em 2026-10-19; **prefixo revisto em 2026-11-28** (`14-documentos-e-numeracao.md`, D356):
 
-- Formato canônico: `ORÇ-AAAA-NNN`, com `Ç` maiúsculo e hífen.
+- Formato canônico: `ORC-AAAA-NNN`, com prefixo `ORC` em maiúsculas, sem cedilha, e hífen.
 - O ano é o ano civil do instante de criação convertido para **`America/Sao_Paulo`**.
-- O sequencial tem padding mínimo de 3 dígitos (`001` a `999`). Acima de 999, cresce naturalmente (`ORÇ-2026-1000`).
+- O sequencial tem padding mínimo de 3 dígitos (`001` a `999`). Acima de 999, cresce naturalmente (`ORC-2026-1000`).
 - O valor é armazenado sempre em maiúsculas.
 - Busca por número compara o valor canônico; a implementação de busca pode usar `ILIKE`/normalização para tolerar digitação em minúsculas.
 
@@ -205,14 +205,16 @@ Alternativas consideradas:
 | Ano em UTC | simples, mas muda o ano comercial às 21h de 31/12 no horário de Brasília |
 | Ano pelo fuso local do servidor | depende de configuração de deployment; frágil |
 | Fixar 3 dígitos e falhar acima de 999 | desnecessário para o MVP e introduz limite artificial |
-| `ORC` sem cedilha | contraria o formato comercial explícito de `PROJECT_SPEC` §4.3 |
+| `ORC` sem cedilha | rejeitada em 2026-10-19 por contrariar o formato então vigente; **aprovada em 2026-11-28** por D356 |
 
 **Aprovação (2026-10-19):** ano comercial em `America/Sao_Paulo`; padding mínimo de 3 dígitos, crescendo naturalmente após 999. As alternativas de UTC, fuso do servidor e limite fixo em 999 foram rejeitadas.
+
+**Revisão (2026-11-28):** o prefixo passou de `ORÇ` para `ORC` por decisão do produto, registrada em `PROJECT_SPEC.md` §4.3 e `14-documentos-e-numeracao.md` D356/D358. As demais regras permanecem inalteradas.
 
 #### D82 — Value Object `QuoteNumber` [P]
 
 - Imutável.
-- Valida o formato canônico `^ORÇ-\d{4}-\d{3,}$`.
+- Valida o formato canônico `^ORC-\d{4}-\d{3,}$`.
 - Expõe ano e sequencial.
 - Pode ser construído a partir de `(year, sequence)` por uma função pura de formatação.
 - Não conhece SQL, locks, relógio ou concorrência.
@@ -656,7 +658,7 @@ Contrato mínimo de `details`:
 
 | Evento | `details` |
 |---|---|
-| `QUOTE_CREATED` | `{ "quoteNumber": "ORÇ-2026-001" }` |
+| `QUOTE_CREATED` | `{ "quoteNumber": "ORC-2026-001" }` |
 | `QUOTE_SENT` | `{ "validUntil": "<ISO>", "firstSend": true }` |
 | `QUOTE_EDITED` | `{ "changes": [ ... ] }` |
 | `QUOTE_CONFIRMED` | ausente |
@@ -1545,7 +1547,7 @@ Implementar o Value Object do número comercial do orçamento.
 Formato canônico:
 
 ```text
-ORÇ-AAAA-NNN
+ORC-AAAA-NNN
 ```
 
 Regras aprovadas:
@@ -1560,9 +1562,9 @@ Regras aprovadas:
 
 ## Tests obrigatórios
 
-- `ORÇ-2026-001`;
-- `ORÇ-2026-999`;
-- `ORÇ-2026-1000`;
+- `ORC-2026-001`;
+- `ORC-2026-999`;
+- `ORC-2026-1000`;
 - formatos inválidos;
 - caracteres incorretos;
 - ano/sequência extraídos corretamente.

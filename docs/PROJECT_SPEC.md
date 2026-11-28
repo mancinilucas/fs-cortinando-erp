@@ -398,13 +398,13 @@ ocorrem imediatamente e não dependem de salvar.
 Formato comercial:
 
 ``` text
-ORÇ-AAAA-NNN
+ORC-AAAA-NNN
 ```
 
 Exemplo:
 
 ``` text
-ORÇ-2026-001
+ORC-2026-001
 ```
 
 Regras:
@@ -1131,7 +1131,7 @@ Deve apresentar:
 Exemplo conceitual:
 
 ``` text
-ORÇAMENTO Nº ORÇ-2026-001
+ORÇAMENTO Nº ORC-2026-001
 
 [Identidade do negócio]
 

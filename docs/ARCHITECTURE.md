@@ -674,7 +674,7 @@ Geração de arquivos PDF não deve manter uma transação de banco aberta duran
 A numeração comercial segue:
 
 ```text
-ORÇ-AAAA-NNN
+ORC-AAAA-NNN
 ```
 
 Será utilizado contador persistido por ano, por exemplo:
@@ -1085,7 +1085,7 @@ Prisma                      → Infrastructure apenas
 Queries                     → projeções diretas quando apropriado
 Transações                  → Application + Prisma $transaction
 Unit of Work                → não inicialmente
-Número ORÇ-AAAA-NNN         → contador anual atômico
+Número ORC-AAAA-NNN         → contador anual atômico
 Medidas de entrada          → decimal com 3 casas
 Quantidades derivadas        → preservar precisão (até 6 casas quando necessário)
 Dinheiro                    → centavos / 2 casas

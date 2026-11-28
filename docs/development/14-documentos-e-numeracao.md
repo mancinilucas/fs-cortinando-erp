@@ -1,6 +1,6 @@
 # Fase complementar — Identidade dos documentos e número comercial
 
-**Status:** DECISÕES APROVADAS em 2026-11-28; implementação pendente (NUMERO-01..03 e DOCVIS-02..05). D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
+**Status:** DECISÕES APROVADAS em 2026-11-28; NUMERO-01 concluída em 2026-11-28; implementação pendente (NUMERO-02..03 e DOCVIS-02..05). D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
 **Fontes de verdade:** `PROJECT_SPEC.md` §2.7, §4.3, §10.2–§10.4, §10.6, §11, §14.2; `ARCHITECTURE.md` §16; `docs/development/08-documentos.md` D143–D209; `docs/development/04-orcamentos.md` D81–D82; `docs/development/11-frontend-visual.md` UI-01–UI-04.
 **Relação com a UFIN:** esta iniciativa **não** faz parte da UFIN, encerrada em UFIN-07. A UFIN tocou o PDF apenas como regressão (`backend/test/financial-composition-regression.e2e-spec.ts`); não alterou layout, tipografia nem o formato do número.
 **Relação com a Fase 12:** esta iniciativa **não** faz parte do hardening/deploy. Ela completa requisitos de apresentação já presentes em `PROJECT_SPEC.md` §4.3 e §10.2.
@@ -26,7 +26,7 @@ A Fase 8 fechou com aceitação **funcional** e deixou a finalização visual pe
 
 ### 1.2 O prefixo `ORÇ-` do número comercial
 
-O formato atual é `ORÇ-AAAA-NNN` (`PROJECT_SPEC.md` §4.3; `ARCHITECTURE.md:677` e `:1088`). A decisão D81 (`04-orcamentos.md:193-207`) aprovou explicitamente o `Ç` maiúsculo e **rejeitou** `ORC` sem cedilha "por contrariar o formato comercial explícito de `PROJECT_SPEC` §4.3".
+O formato anterior era `ORÇ-AAAA-NNN` (`PROJECT_SPEC.md` §4.3; `ARCHITECTURE.md` §12). A decisão D81 (`04-orcamentos.md:193-208`) aprovou explicitamente o `Ç` maiúsculo e **rejeitou** `ORC` sem cedilha "por contrariar o formato comercial explícito de `PROJECT_SPEC` §4.3".
 
 O dono do produto agora rejeita o prefixo acentuado. A mudança é legítima, mas **inverte uma decisão anterior** e exige atualizar as fontes de verdade antes do código: `PROJECT_SPEC.md` §4.3 (fonte de comportamento) e D81/D82 (spec de implementação) precisam ser substituídas de forma explícita, não silenciosa.
 
@@ -217,7 +217,7 @@ Regras que **não** mudam: sequencial anual, reinício por ano, nunca reutilizad
 
 Antes do NUMERO-02, atualizar de forma explícita:
 
-- `PROJECT_SPEC.md` §4.3 (formato e exemplo) e §10.2 (exemplo conceitual `ORÇAMENTO Nº ORÇ-2026-001`);
+- `PROJECT_SPEC.md` §4.3 (formato e exemplo) e §10.2 (exemplo conceitual `ORÇAMENTO Nº ORC-2026-001`);
 - `ARCHITECTURE.md:677` e `:1088`;
 - `04-orcamentos.md` D81, D82, exemplos `:195-215`, `:1548-1565` e o exemplo de histórico `:659`;
 - nota de substituição indicando que D81/D82 foram revistas por decisão do produto em 2026-11-26;
@@ -243,7 +243,7 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
-| **NUMERO-01 — Decisão e atualização das fontes** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e executar D358. Depende apenas da aprovação, já registrada. | SPEC, ARCHITECTURE e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
+| **NUMERO-01 — Decisão e atualização das fontes (CONCLUÍDA em 2026-11-28)** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e executar D358. | `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` §12 e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
 | **NUMERO-02 — Domínio e testes** | Atualizar `quote-number.ts` (regex e formatação) e os testes de formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures sensíveis ao formato). Depende de NUMERO-01. | Build, lint e testes unitários verdes; nenhuma regra de numeração alterada; busca e frontend inalterados. |
 | **NUMERO-03 — Dados de teste e regressão** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. | Bancos recriados; nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
 
@@ -295,7 +295,7 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 | D356 | **Aprovada em 2026-11-26:** `ORC`. |
 | D357 | **Aprovada em 2026-11-28:** recriar os dados de teste de dev e homologação; sem backfill. |
 
-Nenhuma decisão aberta. A implementação pode começar por NUMERO-01.
+Nenhuma decisão aberta. A implementação segue com NUMERO-02.
 
 ---
 
