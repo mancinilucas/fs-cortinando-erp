@@ -1,6 +1,6 @@
 # Fase complementar — Identidade dos documentos e número comercial
 
-**Status:** PROPOSTA — criada em 2026-11-26; D350 e D356 aprovadas em 2026-11-26. Nenhum código foi alterado.
+**Status:** DECISÕES APROVADAS em 2026-11-28; implementação pendente (NUMERO-01..03 e DOCVIS-02..05). D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
 **Fontes de verdade:** `PROJECT_SPEC.md` §2.7, §4.3, §10.2–§10.4, §10.6, §11, §14.2; `ARCHITECTURE.md` §16; `docs/development/08-documentos.md` D143–D209; `docs/development/04-orcamentos.md` D81–D82; `docs/development/11-frontend-visual.md` UI-01–UI-04.
 **Relação com a UFIN:** esta iniciativa **não** faz parte da UFIN, encerrada em UFIN-07. A UFIN tocou o PDF apenas como regressão (`backend/test/financial-composition-regression.e2e-spec.ts`); não alterou layout, tipografia nem o formato do número.
 **Relação com a Fase 12:** esta iniciativa **não** faz parte do hardening/deploy. Ela completa requisitos de apresentação já presentes em `PROJECT_SPEC.md` §4.3 e §10.2.
@@ -80,19 +80,19 @@ As regras de numeração **não mudam**: sequencial anual, reinício por ano, n�
 | `[V]` | exige validação humana antes da implementação |
 | `[A]` | aprovada por validação humana |
 
-Nesta spec, D350 e D356 foram aprovadas em 2026-11-26. D351 e D357 permanecem `[V]`; D352/D353 permanecem `[P]` e dependem de aprovação na DOCVIS-01.
+Nesta spec, D350 e D356 foram aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 foram aprovadas em 2026-11-28. Não há decisão aberta.
 
 ---
 
 ## 4. Decisões propostas
 
-### D348 — Escopo visual dos dois documentos [P]
+### D348 — Escopo visual dos dois documentos [A]
 
 O PDF comercial recebe o tratamento completo de marca (logo, paleta, tipografia, cartão de total). A ordem de produção recebe tratamento **funcional**: legível, hierárquico e econômico em impressão P&B, sem logo nem identidade do negócio, respeitando D169/D171.
 
 **Motivo:** o PDF comercial é peça de venda ao cliente; a ordem de produção é instrução de confecção. Tratar os dois com o mesmo peso visual contradiz a finalidade de cada um e as regras de conteúdo já aprovadas.
 
-### D349 — Tema e primitivas no renderer [P]
+### D349 — Tema e primitivas no renderer [A]
 
 Criar `document-theme.ts` em `infrastructure/documents/` com tokens de cor, espaçamento e escala tipográfica, e helpers pequenos no próprio renderer (faixa de cabeçalho, título de seção, painel, cartão de destaque, linha zebrada, rodapé).
 
@@ -125,15 +125,15 @@ Criar `document-theme.ts` em `infrastructure/documents/` com tokens de cor, espa
 
 **Consequências de B:** `@pdf-lib/fontkit` entra com versão exata; os TTFs são versionados em `assets/fonts/` com o arquivo de licença OFL; o `nest-cli.json` passa a copiar `assets/**/*`; D149 (`Helvetica`) permanece apenas como fallback. A substituição deve ser registrada de forma explícita em `08-documentos.md` e nesta spec.
 
-### D351 — Cabeçalho e logo [V]
+### D351 — Cabeçalho e logo [A]
 
-- A logo continua sendo um asset fixo versionado em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png` (D150), sem upload.
-- O lockup disponível é **vertical empilhado**, laranja sobre transparente; não existe versão horizontal nem versão inversa com transparência.
-- Cabeçalho: logo à esquerda (máximo 120 × 64 pt), "ORÇAMENTO" e o número à direita, filete laranja de 2 pt separando o cabeçalho do corpo.
+- A logo é um asset fixo versionado em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png` (D150), sem upload. O PNG fornecido em 2026-11-28 (2075 × 743, RGBA, laranja sobre transparente) foi incorporado ao repositório.
+- O lockup é **vertical empilhado** (símbolo, wordmark e tagline) em canvas largo; não existe versão horizontal nem versão inversa com transparência.
+- Cabeçalho: logo à esquerda com largura máxima de 120 pt (altura proporcional de aproximadamente 43 pt, dentro do limite de 64 pt), "ORÇAMENTO" e o número à direita, filete laranja de 2 pt separando o cabeçalho do corpo.
 - **Não** usar faixa de fundo navy atrás da logo: sem a versão inversa oficial, a marca ficaria ilegível ou recolorida, o que `11-frontend-visual.md` §11.5 proíbe.
-- Enquanto o PNG não existir, o cabeçalho é desenhado sem logo e sem substituto; DOCVIS-05 fica bloqueada para aceitação visual.
+- A tagline embutida no lockup é marca, não texto de interface; não repetir "Cortinas Personalizadas" em outro ponto do documento.
 
-### D352 — Composição do PDF comercial [P]
+### D352 — Composição do PDF comercial [A]
 
 A ordem dos blocos permanece a de D159. Nenhum dado novo entra na projeção (D158/D160–D168). Composição proposta:
 
@@ -168,7 +168,7 @@ Regras mantidas: uma linha de serviço por cortina (D161), sem preço/medida/mat
 
 **Ponto para validação:** o agrupamento visual por ambiente (ambiente como subtítulo, cortinas abaixo) é apenas apresentação de uma linha por cortina e preserva a ordem do aggregate; se aprovado, registrar no fechamento da task. Não altera D161.
 
-### D353 — Composição da ordem de produção [P]
+### D353 — Composição da ordem de produção [A]
 
 - Título "ORDEM DE PRODUÇÃO" em navy, número do orçamento como subtítulo.
 - Tabela com cabeçalho em `brand.navyTint` e texto navy, linhas alternadas em `surface.canvas`, bordas `border.default`.
@@ -176,7 +176,7 @@ Regras mantidas: uma linha de serviço por cortina (D161), sem preço/medida/mat
 - Sem logo, identidade do negócio, cliente, preço ou qualquer dado proibido (D169/D171).
 - Legibilidade em impressão P&B prevalece sobre estética: nenhum preenchimento escuro em áreas grandes.
 
-### D354 — Rodapé e paginação [P]
+### D354 — Rodapé e paginação [A]
 
 - Rodapé 8pt em `text.secondary`: número do orçamento à esquerda, "Página N" à direita.
 - Manter contagem simples ("Página N"), sem "N de M", para não introduzir uma segunda passagem pelo documento (D152 já registrou essa escolha).
@@ -203,15 +203,15 @@ A reformulação visual não adiciona, remove ou reordena conteúdo:
 
 Regras que **não** mudam: sequencial anual, reinício por ano, nunca reutilizado, lacunas aceitáveis, padding mínimo de 3 dígitos, ano comercial em `America/Sao_Paulo`, mesmo número em todo o ciclo.
 
-### D357 — Números existentes [V]
+### D357 — Números existentes [A]
 
 | Alternativa | Avaliação |
 |---|---|
-| **A. Migração de dados** (recomendada) | `UPDATE quotes SET quote_number = ...` e atualização de `quote_history.details->>'quoteNumber'` para o novo prefixo, em migração Prisma somente de dados. Mantém o mapper (`QuoteNumber.parse`) capaz de carregar todas as linhas e preserva a consistência entre orçamento e histórico. Reproduzível e documentada. |
-| **B. Descartar os dados de desenvolvimento** | Não há deploy de produção (Fase 12 pendente) e o banco de desenvolvimento é descartável. Mais simples, porém perde orçamentos/histórico locais e não serve a ambientes com dados. |
+| **A. Migração de dados** | `UPDATE quotes SET quote_number = ...` e atualização de `quote_history.details->>'quoteNumber'` para o novo prefixo, em migração Prisma somente de dados. Mantém o mapper (`QuoteNumber.parse`) capaz de carregar todas as linhas e preserva a consistência entre orçamento e histórico. Reproduzível e documentada. |
+| **B. Descartar os dados de teste** (aprovada) | Não há deploy de produção (Fase 12 pendente); os bancos de desenvolvimento e homologação contêm apenas dados de teste e podem ser recriados. Mais simples, sem migração de dados nem backfill. |
 | **C. Manter prefixos mistos** | Rejeitada: viola o formato canônico e o invariante de unicidade/parse. |
 
-**Recomendação:** A. A migração ocorre na mesma entrega do NUMERO-02, para que nenhuma linha antiga fique ilegível. Se B for escolhida, registrar explicitamente no fechamento que o banco foi recriado.
+**Decisão aprovada em 2026-11-28:** B. Os bancos de desenvolvimento e homologação contêm apenas dados de teste e podem ser apagados; não haverá backfill. A recriação é uma etapa operacional registrada em NUMERO-03, não uma migração versionada. Risco aceito: qualquer banco com prefixo antigo que não seja recriado deixará de carregar orçamentos pelo mapper.
 
 ### D358 — Atualização das fontes normativas [F]
 
@@ -233,7 +233,7 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
-| **DOCVIS-01 — Validação e fechamento das decisões visuais** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. | Decisões visuais restantes aprovadas e promovidas a `[A]`; nenhuma decisão visual aberta; disponibilidade do asset registrada. |
+| **DOCVIS-01 — Validação e fechamento das decisões visuais (CONCLUÍDA em 2026-11-28)** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. | Decisões visuais aprovadas e promovidas a `[A]`; asset incorporado ao repositório. |
 | **DOCVIS-02 — Tema e primitivas de layout** | Criar `document-theme.ts` e os helpers de layout no renderer; preservar `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
 | **DOCVIS-03 — PDF comercial** | Aplicar D352 mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; fixture base continua em uma página ou a mudança é registrada; acentos e caracteres pt-BR verificados. |
 | **DOCVIS-04 — Ordem de produção** | Aplicar D353 mantendo D169/D171. Depende de DOCVIS-02. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; legibilidade P&B. |
@@ -243,9 +243,9 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
-| **NUMERO-01 — Decisão e atualização das fontes** | Registrar D356 aprovada (`ORC`), validar D357 e executar D358. Depende da validação de D357. | SPEC, ARCHITECTURE e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
+| **NUMERO-01 — Decisão e atualização das fontes** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e executar D358. Depende apenas da aprovação, já registrada. | SPEC, ARCHITECTURE e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
 | **NUMERO-02 — Domínio e testes** | Atualizar `quote-number.ts` (regex e formatação) e os testes de formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures sensíveis ao formato). Depende de NUMERO-01. | Build, lint e testes unitários verdes; nenhuma regra de numeração alterada; busca e frontend inalterados. |
-| **NUMERO-03 — Dados existentes e regressão** | Aplicar D357 (migração de dados ou recriação do banco), rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. | Nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| **NUMERO-03 — Dados de teste e regressão** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. | Bancos recriados; nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
 
 ---
 
@@ -267,8 +267,8 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 | Tipografia embutida adicionar dependência/asset e falhar em caracteres pt-BR | D350 explícita; versões fixas; teste com acentos e `U+00A0` normalizado; fallback Helvetica registrado |
 | Logo vertical reduzir o espaço do cabeçalho | Limitar a 120 × 64 pt; testar com fixture real; nunca recolorir nem inventar versão inversa |
 | Testes de layout travarem página única (`pdf-lib-quote-document-renderer.spec.ts:90`) | Ajuste deliberado e documentado, sem afrouxar testes de conteúdo proibido |
-| Prefixo antigo em linhas persistidas quebrar `QuoteNumber.parse` | NUMERO-03 obrigatório na mesma entrega do NUMERO-02 (D357) |
-| Renumerar registros históricos ser confundido com alteração silenciosa de histórico | Decisão D357 explícita; backfill cobre `quotes` e `quote_history`; nota de substituição em D81/D82 |
+| Prefixo antigo em linhas persistidas quebrar `QuoteNumber.parse` | NUMERO-03 obrigatório na mesma entrega do NUMERO-02: bancos de dev e homologação recriados (D357) |
+| Dados de teste perdidos na recriação dos bancos | Risco aceito por D357; não há produção e só existem dados de teste em dev/homologação |
 | Laranja como texto de corpo ter contraste insuficiente | Laranja apenas em filetes, barras e acentos; texto sempre navy/primário |
 | Impressão P&B da ordem de produção perder hierarquia | Contraste por peso e filetes, não por cor |
 
@@ -287,15 +287,15 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 
 ## 9. Decisões abertas
 
-| Decisão | Pergunta |
+| Decisão | Status |
 |---|---|
+| D348, D349, D352–D355 | Aprovadas em 2026-11-28: escopo visual, tema, composição dos dois documentos e rodapé. |
 | D350 | **Aprovada em 2026-11-26:** Montserrat + Playfair Display (B). |
-| D351 | O PNG real da logo será fornecido em `assets/logo.png`? |
+| D351 | **Aprovada em 2026-11-28:** PNG fornecido e incorporado; cabeçalho com logo à esquerda. |
 | D356 | **Aprovada em 2026-11-26:** `ORC`. |
-| D357 | Backfill dos números existentes (A) ou recriar o banco de desenvolvimento (B)? |
-| D352/D353 | A composição visual proposta é aprovada? |
+| D357 | **Aprovada em 2026-11-28:** recriar os dados de teste de dev e homologação; sem backfill. |
 
-A implementação só começa após o fechamento das decisões `[V]` correspondentes. Nenhuma tarefa desta spec pode ser marcada como concluída com decisão aberta.
+Nenhuma decisão aberta. A implementação pode começar por NUMERO-01.
 
 ---
 

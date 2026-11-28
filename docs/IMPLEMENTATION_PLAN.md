@@ -48,7 +48,7 @@ A numeração histórica das fases é preservada; a ordem de execução recomend
 - [x] Fase 11 — Frontend (concluída em 2026-10-21; fechamento em `11-frontend.md`, FRONTEND-32).
 - [ ] Fase 12 — Hardening e entrega.
 
-**Próxima task esperada:** validar as decisões abertas da iniciativa complementar **Identidade dos documentos e número comercial** (`14-documentos-e-numeracao.md`) e executá-la; em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
+**Próxima task esperada:** executar a iniciativa complementar **Identidade dos documentos e número comercial** (`14-documentos-e-numeracao.md`), começando por NUMERO-01; em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
 
 A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima etapa planejada é a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12, em rodada própria.
 
@@ -111,7 +111,7 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 | 2 | Fase 8 — Documentos | O PDF comercial consome os dados da Fase 10; a ordem de produção depende apenas do núcleo de Orçamento. Ambos são gerados sob demanda e não persistidos (`ARCHITECTURE.md` §16). **Concluída em 2026-10-20.** |
 | 3 | Fase 9 — Dashboard e consultas restantes | Lê dados já produzidos pelo núcleo de Orçamento e não depende de documentos. A posição após a Fase 8 segue a ordem de entrega definida neste plano; não há dependência técnica. **Concluída em 2026-10-20.** |
 | 4 | Fase 11 — Frontend | Deve ser construído sobre contratos backend estáveis, incluindo documentos, dashboard e dados do negócio. **Concluída em 2026-10-21.** |
-| 5 | Iniciativa complementar — Identidade dos documentos e número comercial | Reformulação visual dos PDFs e mudança do prefixo do número comercial; proposta em 2026-11-26, aguardando validação das decisões abertas. |
+| 5 | Iniciativa complementar — Identidade dos documentos e número comercial | Reformulação visual dos PDFs e mudança do prefixo do número comercial; decisões aprovadas em 2026-11-26/2026-11-28, implementação em andamento. |
 | 6 | Fase 12 — Hardening e entrega | Revisão final, configuração de produção, backup, deploy e smoke tests exigem o escopo funcional e o frontend concluídos. |
 
 Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes não fixam sequência de implementação, e a antecipação da Fase 10 apenas satisfaz a exigência de identidade do negócio no PDF. A numeração histórica das fases permanece inalterada.
@@ -446,20 +446,20 @@ negócio permanece concluído.
 
 ### Iniciativa complementar — Identidade dos documentos e número comercial
 
-**Estado:** ABERTA (proposta em 2026-11-26) — aguardando validação das decisões abertas; nenhuma implementação iniciada.
+**Estado:** EM ANDAMENTO — decisões aprovadas em 2026-11-26/2026-11-28; implementação iniciando por NUMERO-01.
 
 **Objetivo:** completar dois requisitos de apresentação já presentes nas fontes: a identidade visual dos documentos gerados sob demanda (`PROJECT_SPEC.md` §2.7 e §10.2) e a mudança do prefixo do número comercial (`PROJECT_SPEC.md` §4.3), substituindo `ORÇ-` por um prefixo sem cedilha escolhido pelo produto.
 
 **Contexto:** a UFIN não incluiu a reformulação visual do PDF; ela aparece na UFIN apenas como regressão (UFIN-07). A Fase 8 fechou com aceitação funcional e deixou a finalização visual pendente do PNG da logo (D150). O prefixo `ORÇ-` foi aprovado por D81 em 2026-10-19, que rejeitou `ORC` por contrariar o formato então explícito em `PROJECT_SPEC.md` §4.3; a mudança atual inverte essa decisão e exige atualizar as fontes antes do código.
 
-**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; D350 e D356 aprovadas em 2026-11-26; decisões em aberto: D351 logo, D357 dados existentes e composição visual D352/D353).
+**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; todas as decisões aprovadas em 2026-11-26/2026-11-28; implementação pendente).
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
-| NUMERO-01 — Decisão e atualização das fontes **[ ]** | Registrar D356 aprovada (`ORC`), validar D357 e atualizar `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` e D81/D82 em `04-orcamentos.md`, com nota de substituição. Sem código. | Fontes normativas atualizadas; prefixo `ORC` registrado; nenhuma decisão aberta no grupo. |
+| NUMERO-01 — Decisão e atualização das fontes **[ ]** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e atualizar `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` e D81/D82 em `04-orcamentos.md`, com nota de substituição. Sem código. | Fontes normativas atualizadas; prefixo `ORC` registrado; nenhuma decisão aberta no grupo. |
 | NUMERO-02 — Domínio e testes **[ ]** | Atualizar `quote-number.ts` (regex e formatação) e os testes sensíveis ao formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures). Depende de NUMERO-01. | Build, lint e testes unitários verdes; regras de numeração inalteradas; busca e frontend inalterados. |
-| NUMERO-03 — Dados existentes e regressão **[ ]** | Aplicar D357 (backfill de `quotes.quote_number` e `quote_history.details.quoteNumber`, ou recriação do banco), rodar E2E e atualizar o fechamento. Depende de NUMERO-02. | Nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
-| DOCVIS-01 — Validação e fechamento das decisões visuais **[ ]** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. | Decisões visuais restantes aprovadas e promovidas a `[A]`; nenhuma decisão visual aberta. |
+| NUMERO-03 — Dados de teste e regressão **[ ]** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar o fechamento. Depende de NUMERO-02. | Bancos recriados; nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| DOCVIS-01 — Validação e fechamento das decisões visuais **[x]** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. Concluída em 2026-11-28; logo incorporada em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png`. | Decisões visuais aprovadas e promovidas a `[A]`; asset incorporado ao repositório. |
 | DOCVIS-02 — Tema e primitivas de layout **[ ]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
 | DOCVIS-03 — PDF comercial **[ ]** | Aplicar a nova composição mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
 | DOCVIS-04 — Ordem de produção **[ ]** | Aplicar a nova tabela mantendo D169/D171. Depende de DOCVIS-02. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; legibilidade P&B. |
