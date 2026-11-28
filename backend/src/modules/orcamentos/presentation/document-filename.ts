@@ -1,6 +1,7 @@
 // D192: filenames derive only from the quote number. The ASCII fallback keeps
 // the header safe; filename* preserves the original value (for example, the
-// "Ç" in "ORÇ-2026-001") per RFC 5987.
+// "Ç" in a legacy "ORÇ-2026-001") per RFC 5987. Canonical numbers use ORC and
+// never need filename*.
 export type DocumentFileKind = 'commercial-pdf' | 'production-order';
 
 const PREFIXES: Record<DocumentFileKind, string> = {

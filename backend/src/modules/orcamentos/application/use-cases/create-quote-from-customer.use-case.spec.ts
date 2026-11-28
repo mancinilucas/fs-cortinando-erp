@@ -34,7 +34,7 @@ describe('CreateQuoteFromCustomerUseCase integration', () => {
     await prisma.quote.deleteMany({
       where: {
         OR: years.map((year) => ({
-          quoteNumber: { startsWith: `ORÇ-${year}-` },
+          quoteNumber: { startsWith: `ORC-${year}-` },
         })),
       },
     });
@@ -105,7 +105,7 @@ describe('CreateQuoteFromCustomerUseCase integration', () => {
     expect(quote.status).toBe(QuoteStatus.DRAFT);
     expect(quote.customerId).toBe(activeCustomerId);
     expect(quote.quoteNumber.value).toMatch(
-      new RegExp(`^ORÇ-${mainYear}-\\d{3,}$`),
+      new RegExp(`^ORC-${mainYear}-\\d{3,}$`),
     );
     expect(quote.installationAddress).toBeNull();
     expect(quote.discount.equals(Discount.noDiscount())).toBe(true);
@@ -276,7 +276,7 @@ describe('CreateQuoteFromCustomerUseCase integration', () => {
       customerId: activeCustomerId,
     });
 
-    expect(quote.quoteNumber.value).toBe(`ORÇ-${otherYear}-001`);
+    expect(quote.quoteNumber.value).toBe(`ORC-${otherYear}-001`);
   });
 
   it('rolls back the reserved number when the aggregate is invalid', async () => {
@@ -294,7 +294,7 @@ describe('CreateQuoteFromCustomerUseCase integration', () => {
     ).toBeNull();
     expect(
       await prisma.quote.count({
-        where: { quoteNumber: { startsWith: `ORÇ-${rollbackYear}-` } },
+        where: { quoteNumber: { startsWith: `ORC-${rollbackYear}-` } },
       }),
     ).toBe(0);
   });

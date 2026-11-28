@@ -312,10 +312,7 @@ describe('Documents (e2e)', () => {
     expect(response.headers['content-type']).toBe('application/pdf');
     expect(response.headers['cache-control']).toBe('no-store');
     expect(response.headers['content-disposition']).toMatch(
-      new RegExp(
-        `^inline; filename="${prefix}-ORC-\\d{4}-\\d{3,}\\.pdf"; ` +
-          `filename\\*=UTF-8''${prefix}-OR%C3%87-\\d{4}-\\d{3,}\\.pdf$`,
-      ),
+      new RegExp(`^inline; filename="${prefix}-ORC-\\d{4}-\\d{3,}\\.pdf"$`),
     );
     expect(Number(response.headers['content-length'])).toBe(
       (response.body as Buffer).length,

@@ -19,7 +19,7 @@ describe('PrismaQuoteHistoryWriter integration', () => {
     await prisma.quote.create({
       data: {
         id,
-        quoteNumber: `ORÇ-${year}-${String(quoteSequence).padStart(3, '0')}`,
+        quoteNumber: `ORC-${year}-${String(quoteSequence).padStart(3, '0')}`,
         customerId,
         status: 'CONFIRMED',
         notes: 'SENTINELA-NOTA',

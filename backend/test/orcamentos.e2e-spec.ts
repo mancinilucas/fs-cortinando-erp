@@ -17,7 +17,7 @@ import { PrismaService } from '../src/shared/database/prisma.service.js';
 
 const ORIGIN = 'http://localhost:5173';
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
-const QUOTE_NUMBER = /^ORÇ-\d{4}-\d{3,}$/;
+const QUOTE_NUMBER = /^ORC-\d{4}-\d{3,}$/;
 
 const COMPLETE_ADDRESS = {
   postalCode: '01310-100',

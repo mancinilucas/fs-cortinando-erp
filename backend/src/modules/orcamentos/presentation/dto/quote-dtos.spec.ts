@@ -137,7 +137,7 @@ describe('CreateQuoteDto', () => {
     const dto = await transform(
       {
         customerId,
-        quoteNumber: 'ORÇ-2026-001',
+        quoteNumber: 'ORC-2026-001',
         status: 'SENT',
         id: randomUUID(),
       },
@@ -340,7 +340,7 @@ describe('UpdateQuoteDto', () => {
 
   it('discards customerId, quoteNumber and status', async () => {
     const dto = await transform(
-      { customerId, quoteNumber: 'ORÇ-2026-001', status: 'SENT' },
+      { customerId, quoteNumber: 'ORC-2026-001', status: 'SENT' },
       UpdateQuoteDto,
     );
 

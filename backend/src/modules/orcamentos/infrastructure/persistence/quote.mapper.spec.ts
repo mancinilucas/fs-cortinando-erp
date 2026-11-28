@@ -57,7 +57,7 @@ function curtainRecord(overrides: Partial<CurtainRecord> = {}): CurtainRecord {
 function quoteRecord(overrides: Partial<QuoteRecord> = {}): QuoteRecord {
   return {
     id: QUOTE_ID,
-    quoteNumber: 'ORÇ-2026-001',
+    quoteNumber: 'ORC-2026-001',
     customerId: '44444444-4444-4444-8444-444444444444',
     status: QuoteStatus.DRAFT,
     notes: null,
@@ -105,7 +105,7 @@ describe('QuoteMapper', () => {
     const quote = QuoteMapper.toDomain(record);
 
     expect(quote.id).toBe(record.id);
-    expect(quote.quoteNumber.value).toBe('ORÇ-2026-001');
+    expect(quote.quoteNumber.value).toBe('ORC-2026-001');
     expect(quote.customerId).toBe(record.customerId);
     expect(quote.status).toBe(QuoteStatus.DRAFT);
     expect(quote.installationAddress).toBeNull();
@@ -266,7 +266,7 @@ describe('QuoteMapper', () => {
     const data = QuoteMapper.toPersistence(quote);
 
     expect(data).toMatchObject({
-      quoteNumber: 'ORÇ-2026-001',
+      quoteNumber: 'ORC-2026-001',
       customerId: '44444444-4444-4444-8444-444444444444',
       status: QuoteStatus.SENT,
       notes: 'Observação',

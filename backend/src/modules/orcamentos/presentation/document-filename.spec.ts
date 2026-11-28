@@ -1,7 +1,7 @@
 import { buildContentDisposition } from './document-filename.js';
 
 describe('buildContentDisposition', () => {
-  it('builds the commercial filename with an ASCII fallback and filename*', () => {
+  it('builds the commercial filename with an ASCII fallback and filename* for a non-ASCII value', () => {
     expect(buildContentDisposition('commercial-pdf', 'ORÇ-2026-0001')).toBe(
       'inline; filename="orcamento-ORC-2026-0001.pdf"; ' +
         "filename*=UTF-8''orcamento-OR%C3%87-2026-0001.pdf",
@@ -9,9 +9,8 @@ describe('buildContentDisposition', () => {
   });
 
   it('builds the production order filename', () => {
-    expect(buildContentDisposition('production-order', 'ORÇ-2026-0001')).toBe(
-      'inline; filename="ordem-de-producao-ORC-2026-0001.pdf"; ' +
-        "filename*=UTF-8''ordem-de-producao-OR%C3%87-2026-0001.pdf",
+    expect(buildContentDisposition('production-order', 'ORC-2026-0001')).toBe(
+      'inline; filename="ordem-de-producao-ORC-2026-0001.pdf"',
     );
   });
 

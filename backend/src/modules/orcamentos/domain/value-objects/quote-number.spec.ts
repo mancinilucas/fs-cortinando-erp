@@ -7,25 +7,25 @@ import {
 
 describe('QuoteNumber', () => {
   it('formats the first sequence with three digits', () => {
-    expect(QuoteNumber.create(2026, 1).value).toBe('ORÇ-2026-001');
-    expect(QuoteNumber.create(2026, 999).value).toBe('ORÇ-2026-999');
+    expect(QuoteNumber.create(2026, 1).value).toBe('ORC-2026-001');
+    expect(QuoteNumber.create(2026, 999).value).toBe('ORC-2026-999');
   });
 
   it('grows naturally above 999', () => {
-    expect(QuoteNumber.create(2026, 1_000).value).toBe('ORÇ-2026-1000');
+    expect(QuoteNumber.create(2026, 1_000).value).toBe('ORC-2026-1000');
   });
 
   it('exposes year and sequence', () => {
-    const quoteNumber = QuoteNumber.parse('ORÇ-2026-123');
+    const quoteNumber = QuoteNumber.parse('ORC-2026-123');
 
     expect(quoteNumber.year).toBe(2026);
     expect(quoteNumber.sequence).toBe(123);
-    expect(quoteNumber.toString()).toBe('ORÇ-2026-123');
+    expect(quoteNumber.toString()).toBe('ORC-2026-123');
   });
 
   it('parses a canonical value', () => {
     expect(
-      QuoteNumber.parse('ORÇ-2026-001').equals(QuoteNumber.create(2026, 1)),
+      QuoteNumber.parse('ORC-2026-001').equals(QuoteNumber.create(2026, 1)),
     ).toBe(true);
   });
 
@@ -40,14 +40,14 @@ describe('QuoteNumber', () => {
 
   it('rejects invalid formats', () => {
     for (const value of [
-      'ORC-2026-001',
-      'ORÇ-26-001',
-      'ORÇ-2026-01',
-      'ORÇ-2026-ABC',
+      'ORÇ-2026-001',
+      'ORC-26-001',
+      'ORC-2026-01',
+      'ORC-2026-ABC',
       'orç-2026-001',
-      ' ORÇ-2026-001',
-      'ORÇ-2026-001 ',
-      'ORÇ-2026-000',
+      ' ORC-2026-001',
+      'ORC-2026-001 ',
+      'ORC-2026-000',
     ]) {
       expect(() => QuoteNumber.parse(value)).toThrow();
     }
@@ -62,7 +62,7 @@ describe('QuoteNumber', () => {
   });
 
   it('formats through the standalone helper', () => {
-    expect(formatQuoteNumber(2025, 42)).toBe('ORÇ-2025-042');
+    expect(formatQuoteNumber(2025, 42)).toBe('ORC-2025-042');
   });
 });
 

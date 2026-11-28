@@ -36,7 +36,7 @@ describe('PrismaQuoteRepository integration — deletion guard', () => {
       data: {
         id: seeded.quoteId,
         // Reserved year; parallel integration specs use disjoint ranges.
-        quoteNumber: `ORÇ-2002-${randomInt(100_000, 1_000_000_000)}`,
+        quoteNumber: `ORC-2002-${randomInt(100_000, 1_000_000_000)}`,
         customerId,
         status: 'SENT',
         curtains: {

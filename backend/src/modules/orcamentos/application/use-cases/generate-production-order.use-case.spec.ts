@@ -178,7 +178,7 @@ describe('GenerateProductionOrderUseCase', () => {
 
     expect(order).toEqual(['render', 'history']);
     expect(renderer.projection).toEqual({
-      quoteNumber: 'ORÇ-2026-008',
+      quoteNumber: 'ORC-2026-008',
       curtains: [
         {
           sequence: 1,

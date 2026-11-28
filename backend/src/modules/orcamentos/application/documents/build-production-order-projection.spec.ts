@@ -98,7 +98,7 @@ describe('toProductionOrderProjection', () => {
     const projection = build(makeQuote({ curtains: [makeCurtain()] }));
 
     expect(projection).toEqual({
-      quoteNumber: 'ORÇ-2026-001',
+      quoteNumber: 'ORC-2026-001',
       curtains: [
         {
           sequence: 1,

@@ -28,7 +28,7 @@ describe('DeleteDraftQuoteUseCase integration', () => {
   function nextQuoteNumber(): string {
     quoteCounter += 1;
 
-    return `ORÇ-${seedYear}-${String(quoteCounter).padStart(3, '0')}`;
+    return `ORC-${seedYear}-${String(quoteCounter).padStart(3, '0')}`;
   }
 
   async function seedQuote(status: SeedStatus): Promise<{ id: string }> {
@@ -77,7 +77,7 @@ describe('DeleteDraftQuoteUseCase integration', () => {
           create: [
             {
               eventType: 'QUOTE_CREATED',
-              details: { quoteNumber: `ORÇ-${seedYear}-${quoteCounter}` },
+              details: { quoteNumber: `ORC-${seedYear}-${quoteCounter}` },
             },
           ],
         },

@@ -73,7 +73,7 @@ describe('PrismaQuoteRepository integration — transactions', () => {
     await prisma.quote.deleteMany({
       where: {
         OR: years.map((year) => ({
-          quoteNumber: { startsWith: `ORÇ-${year}-` },
+          quoteNumber: { startsWith: `ORC-${year}-` },
         })),
       },
     });
@@ -119,7 +119,7 @@ describe('PrismaQuoteRepository integration — transactions', () => {
       where: { year: 1601 },
     });
 
-    expect(stored?.quoteNumber).toBe('ORÇ-1601-001');
+    expect(stored?.quoteNumber).toBe('ORC-1601-001');
     expect(stored?.status).toBe('DRAFT');
     expect(stored?.curtains).toHaveLength(1);
     expect(
@@ -133,7 +133,7 @@ describe('PrismaQuoteRepository integration — transactions', () => {
     expect(stored?.history).toHaveLength(1);
     expect(stored?.history[0].eventType).toBe('QUOTE_CREATED');
     expect(stored?.history[0].details).toEqual({
-      quoteNumber: 'ORÇ-1601-001',
+      quoteNumber: 'ORC-1601-001',
     });
     expect(sequence?.lastNumber).toBe(1);
   });
@@ -150,7 +150,7 @@ describe('PrismaQuoteRepository integration — transactions', () => {
     ).toBeNull();
     expect(
       await prisma.quote.count({
-        where: { quoteNumber: { startsWith: 'ORÇ-1602-' } },
+        where: { quoteNumber: { startsWith: 'ORC-1602-' } },
       }),
     ).toBe(0);
   });
@@ -171,12 +171,12 @@ describe('PrismaQuoteRepository integration — transactions', () => {
     ).toBeNull();
     expect(
       await prisma.quote.count({
-        where: { quoteNumber: { startsWith: 'ORÇ-1603-' } },
+        where: { quoteNumber: { startsWith: 'ORC-1603-' } },
       }),
     ).toBe(0);
     expect(
       await prisma.quoteHistory.count({
-        where: { quote: { quoteNumber: { startsWith: 'ORÇ-1603-' } } },
+        where: { quote: { quoteNumber: { startsWith: 'ORC-1603-' } } },
       }),
     ).toBe(0);
   });

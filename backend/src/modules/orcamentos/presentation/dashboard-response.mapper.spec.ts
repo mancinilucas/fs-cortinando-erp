@@ -5,7 +5,7 @@ import { DashboardResponseMapper } from './dashboard-response.mapper.js';
 
 const INSTALLATION = {
   quoteId: '11111111-1111-4111-8111-111111111111',
-  quoteNumber: 'ORÇ-2026-001',
+  quoteNumber: 'ORC-2026-001',
   customerName: 'Cliente',
   scheduledInstallationAt: new Date('2026-10-20T15:00:00.000Z'),
   status: QuoteStatus.CONFIRMED,
@@ -46,7 +46,7 @@ describe('DashboardResponseMapper', () => {
       upcomingInstallations: [
         {
           quoteId: INSTALLATION.quoteId,
-          quoteNumber: 'ORÇ-2026-001',
+          quoteNumber: 'ORC-2026-001',
           customerName: 'Cliente',
           scheduledInstallationAt: '2026-10-20T15:00:00.000Z',
           status: 'CONFIRMED',
@@ -55,7 +55,7 @@ describe('DashboardResponseMapper', () => {
       weeklyInstallations: [
         {
           quoteId: INSTALLATION.quoteId,
-          quoteNumber: 'ORÇ-2026-001',
+          quoteNumber: 'ORC-2026-001',
           customerName: 'Cliente',
           scheduledInstallationAt: '2026-10-20T15:00:00.000Z',
           status: 'IN_PRODUCTION',
@@ -64,7 +64,7 @@ describe('DashboardResponseMapper', () => {
       overdueInstallations: [
         {
           quoteId: '22222222-2222-4222-8222-222222222222',
-          quoteNumber: 'ORÇ-2026-001',
+          quoteNumber: 'ORC-2026-001',
           customerName: 'Cliente',
           scheduledInstallationAt: '2026-10-20T15:00:00.000Z',
           status: 'CONFIRMED',
