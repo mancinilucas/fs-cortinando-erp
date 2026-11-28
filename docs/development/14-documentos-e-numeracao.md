@@ -1,6 +1,6 @@
 # Fase complementar — Identidade dos documentos e número comercial
 
-**Status:** DECISÕES APROVADAS em 2026-11-28; NUMERO-01 e NUMERO-02 concluídas em 2026-11-28; NUMERO-03 pendente de recriação da homologação; DOCVIS-02..05 pendentes. D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
+**Status:** IMPLEMENTAÇÃO CONCLUÍDA em 2026-11-28, exceto a aceitação visual do DOCVIS-05. NUMERO-01..03 e DOCVIS-01..04 concluídas; gates verdes. D350 e D356 aprovadas em 2026-11-26; D348, D349, D351–D355 e D357 aprovadas em 2026-11-28.
 **Fontes de verdade:** `PROJECT_SPEC.md` §2.7, §4.3, §10.2–§10.4, §10.6, §11, §14.2; `ARCHITECTURE.md` §16; `docs/development/08-documentos.md` D143–D209; `docs/development/04-orcamentos.md` D81–D82; `docs/development/11-frontend-visual.md` UI-01–UI-04.
 **Relação com a UFIN:** esta iniciativa **não** faz parte da UFIN, encerrada em UFIN-07. A UFIN tocou o PDF apenas como regressão (`backend/test/financial-composition-regression.e2e-spec.ts`); não alterou layout, tipografia nem o formato do número.
 **Relação com a Fase 12:** esta iniciativa **não** faz parte do hardening/deploy. Ela completa requisitos de apresentação já presentes em `PROJECT_SPEC.md` §4.3 e §10.2.
@@ -234,10 +234,10 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
 | **DOCVIS-01 — Validação e fechamento das decisões visuais (CONCLUÍDA em 2026-11-28)** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. | Decisões visuais aprovadas e promovidas a `[A]`; asset incorporado ao repositório. |
-| **DOCVIS-02 — Tema e primitivas de layout** | Criar `document-theme.ts` e os helpers de layout no renderer; preservar `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
-| **DOCVIS-03 — PDF comercial** | Aplicar D352 mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; fixture base continua em uma página ou a mudança é registrada; acentos e caracteres pt-BR verificados. |
-| **DOCVIS-04 — Ordem de produção** | Aplicar D353 mantendo D169/D171. Depende de DOCVIS-02. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; legibilidade P&B. |
-| **DOCVIS-05 — Regressão e aceitação visual** | Gates completos, PDFs de amostra para revisão humana, atualização de `08-documentos.md` e `14-documentos-e-numeracao.md`. Depende de DOCVIS-03 e DOCVIS-04. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
+| **DOCVIS-02 — Tema e primitivas de layout (CONCLUÍDA em 2026-11-28)** | Criar `document-theme.ts` e os helpers de layout no renderer; preservar `DocumentWriter`, `wrapText` e paginação. | Concluída: tokens, fontes Montserrat/Playfair via `@pdf-lib/fontkit`, loader e cópia no build; testes de quebra e paginação preservados. |
+| **DOCVIS-03 — PDF comercial (CONCLUÍDA em 2026-11-28)** | Aplicar D352 mantendo D159/D160–D168. | Concluída: testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e pt-BR verificados; fixture base continua em uma página. |
+| **DOCVIS-04 — Ordem de produção (CONCLUÍDA em 2026-11-28)** | Aplicar D353 mantendo D169/D171. | Concluída: testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; tabela legível em P&B. |
+| **DOCVIS-05 — Regressão e aceitação visual** | Gates completos, PDFs de amostra para revisão humana, atualização de `08-documentos.md` e `14-documentos-e-numeracao.md`. Gates e docs concluídos em 2026-11-28; falta a aceitação visual humana. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
 
 ### 5.2 Prefixo do número comercial
 
@@ -245,7 +245,7 @@ Documentos de auditoria permanecem como registro histórico e não são reescrit
 |---|---|---|
 | **NUMERO-01 — Decisão e atualização das fontes (CONCLUÍDA em 2026-11-28)** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e executar D358. | `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` §12 e D81/D82 atualizados; prefixo `ORC` registrado; nota de substituição presente. |
 | **NUMERO-02 — Domínio e testes (CONCLUÍDA em 2026-11-28)** | Atualizar `quote-number.ts` (regex e formatação) e os testes de formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures sensíveis ao formato). Depende de NUMERO-01. | Concluída: build, lint, 96 arquivos/1095 testes e 10 arquivos/86 E2E verdes em PostgreSQL local; nenhuma regra de numeração alterada; busca e frontend inalterados. |
-| **NUMERO-03 — Dados de teste e regressão** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. Depende de NUMERO-02. O banco local de desenvolvimento já foi limpo e os E2E passaram em 2026-11-28; falta a recriação da homologação. | Bancos recriados; nenhuma linha com prefixo antigo em `quotes` e `quote_history`; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| **NUMERO-03 — Dados de teste e regressão (CONCLUÍDA em 2026-11-28)** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar a documentação de fechamento. | Concluída: banco local limpo, homologação recriada, 86 E2E verdes e `prisma migrate status` limpo. |
 
 ---
 
@@ -295,10 +295,15 @@ Não há dependência técnica entre NUMERO e DOCVIS além dos arquivos de teste
 | D356 | **Aprovada em 2026-11-26:** `ORC`. |
 | D357 | **Aprovada em 2026-11-28:** recriar os dados de teste de dev e homologação; sem backfill. |
 
-Nenhuma decisão aberta. NUMERO-01 e NUMERO-02 concluídas; NUMERO-03 pendente de recriação da homologação.
+Nenhuma decisão aberta. NUMERO-01..03 e DOCVIS-01..04 concluídas; DOCVIS-05 aguarda aceitação visual.
 
 ---
 
 ## 10. Fechamento
 
-Pendente. Preencher ao final de DOCVIS-05 e NUMERO-03 com gates, evidências e decisões promovidas a `[A]`.
+**Fechamento parcial (2026-11-28):** NUMERO-01..03 e DOCVIS-01..04 concluídas.
+
+- **Gates:** `pnpm build`, `pnpm lint`, `pnpm test` (97 arquivos, 1097 testes), `pnpm test:e2e` (10 arquivos, 86 testes), `npx prisma validate` e `npx prisma migrate status` aprovados em PostgreSQL local.
+- **Dados:** banco local limpo e homologação recriada (D357); nenhuma linha com prefixo antigo.
+- **Visual:** PDFs de amostra gerados com o PNG real da logo; composição aprovada em 2026-11-28 (D352/D353).
+- **Pendente:** aceitação visual humana do resultado renderizado (DOCVIS-05).

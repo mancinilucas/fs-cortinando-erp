@@ -48,7 +48,7 @@ A numeração histórica das fases é preservada; a ordem de execução recomend
 - [x] Fase 11 — Frontend (concluída em 2026-10-21; fechamento em `11-frontend.md`, FRONTEND-32).
 - [ ] Fase 12 — Hardening e entrega.
 
-**Próxima task esperada:** concluir NUMERO-03 com a recriação da base de homologação e, em seguida, executar DOCVIS-02..05; depois, abrir a Fase 12 — Hardening e entrega, em rodada própria.
+**Próxima task esperada:** registrar a aceitação visual do DOCVIS-05 e, em seguida, abrir a Fase 12 — Hardening e entrega, em rodada própria.
 
 A Fase 9 foi concluída em 2026-10-20: `docs/development/09-queries-dashboard.md` registra DASHBOARD-03 a DASHBOARD-11, os gates finais e o fechamento na seção 19. A Fase 11 foi fechada em 2026-10-21; a próxima etapa planejada é a iniciativa complementar de identidade dos documentos e número comercial, seguida da Fase 12, em rodada própria.
 
@@ -67,7 +67,7 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 | 5 — Rascunho, numeração e edição | Todos os itens `[x]` | **ABSORVIDA POR OUTRA FASE** (trabalho concluído) | `04-orcamentos.md` (D79–D95, D110–D117, D119); criação, edição, numeração anual e exclusão de rascunho implementadas e testadas. |
 | 6 — Ciclo de vida e histórico | Todos os itens `[x]` | **ABSORVIDA POR OUTRA FASE** (trabalho concluído) | `04-orcamentos.md` (D96–D109, D119); 12 use cases de escrita, máquina de estados e histórico transacional cobertos por testes. |
 | 7 — Instalação | Todos os itens `[x]` | **ABSORVIDA POR OUTRA FASE** (trabalho concluído) | `04-orcamentos.md` (D104–D107); agendamento, alteração, remoção, bloqueio de conclusão e instalação atrasada implementados. |
-| 8 — Documentos | Todos os itens `[x]` | **CONCLUÍDA** | `08-documentos.md` (D143–D209; DOCUMENTOS-03 a -21); projeções fechadas, use cases, renderers `pdf-lib` restritos à Infrastructure, rotas `GET /orcamentos/:id/pdf` e `GET /orcamentos/:id/ordem-producao`, histórico append-only, testes unitários, de conteúdo, integração e E2E. Gates finais: build, lint, 1066 testes unitários, 80 E2E, `prisma validate` e `migrate status`. Pendência exclusivamente visual do PNG da logo (D150). |
+| 8 — Documentos | Todos os itens `[x]` | **CONCLUÍDA** | `08-documentos.md` (D143–D209; DOCUMENTOS-03 a -21); projeções fechadas, use cases, renderers `pdf-lib` restritos à Infrastructure, rotas `GET /orcamentos/:id/pdf` e `GET /orcamentos/:id/ordem-producao`, histórico append-only, testes unitários, de conteúdo, integração e E2E. Gates finais: build, lint, 1066 testes unitários, 80 E2E, `prisma validate` e `migrate status`. Logo e layout visual foram concluídos na iniciativa complementar 14 (DOCVIS-02..04). |
 | 9 — Consultas e dashboard | Todos os itens `[x]` | **CONCLUÍDA** | `09-queries-dashboard.md` (D210–D259; DASHBOARD-03 a DASHBOARD-11) concluída em 2026-10-20. Consultas básicas herdadas de `04-orcamentos.md` (D113) e `GET /dashboard` com cinco contadores e três listas operacionais; read model, query, repositório Prisma, DTO, mapper, rota e testes unitários, de integração e E2E. Gates finais: build, lint, 1091 testes unitários, 83 E2E, `prisma validate` e `migrate status`. |
 | 10 — Dados do negócio | Todos os itens `[x]` | **CONCLUÍDA** | `10-dados-negocio.md` (D125–D142); módulo `backend/src/modules/dados-do-negocio/` com store Prisma, query, use case, DTOs, controller `GET`/`PUT /dados-do-negocio`, testes unitários, integração e E2E (DADOS-DO-NEGOCIO-03 a -12). |
 | 11 — Frontend | Tasks FRONTEND-03 a FRONTEND-32 concluídas | **CONCLUÍDA** | `docs/development/11-frontend.md` registra decisões, execução e auditoria final. `frontend/src` contém SPA React/TypeScript por feature para Auth, Clientes, Orçamentos, Documentos, Dashboard e Dados do Negócio. FRONTEND-32 verificou contratos, arquitetura, decisões, direção visual e gates: typecheck, lint, 52 arquivos/702 testes, build e `git diff --check`. Build mantém aviso não bloqueante de chunk acima de 500 kB. |
@@ -87,7 +87,7 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 
 | Fase | Itens pendentes |
 |---|---|
-| 8 — Documentos | Nenhum item funcional pendente. Permanece apenas a pendência visual do PNG real da logo (D150); o PDF é gerado sem logo e sem imagem substituta. |
+| 8 — Documentos | Nenhum item pendente. A logo foi fornecida e os PDFs foram redesenhados na iniciativa 14 (DOCVIS-02..04). |
 | 9 — Dashboard e consultas operacionais | Nenhum item funcional pendente. Fase concluída em 2026-10-20. |
 | 11 — Frontend | Nenhum item funcional pendente. Fase concluída em 2026-10-21 (FRONTEND-32). |
 | 12 — Hardening e entrega | E2E dos fluxos críticos; revisão de autorização/autenticação; revisão CSRF/XSS/logging; validação de dados sensíveis na ordem de produção; revisão de índices e queries; backup; configuração de produção; `trust proxy` com hops confiáveis; HTTPS; deploy; smoke tests pós-deploy. |
@@ -97,7 +97,7 @@ A iniciativa complementar **Valor do tecido no bloco da cortina** foi concluída
 | Próxima fase | Depende de | Já disponível? | Bloqueio |
 |---|---|---|---|
 | Dados do Negócio (Fase 10) | Fase 1 (Prisma), `AuthGuard`, model/tabela `BusinessData` | Sim: módulo, store, query, use case, DTOs, `GET`/`PUT /dados-do-negocio` e testes implementados. | Nenhum. Fase concluída em 2026-10-20. |
-| PDF comercial (Fase 8) | Fase 10 (identidade do negócio), aggregate e queries de Orçamento, enum de histórico | Sim: projeção, consulta de contato, use case, renderer e rota implementados e testados. Fase 8 concluída em 2026-10-20. | Nenhum bloqueio funcional. Pendência visual do PNG da logo (D150). |
+| PDF comercial (Fase 8) | Fase 10 (identidade do negócio), aggregate e queries de Orçamento, enum de histórico | Sim: projeção, consulta de contato, use case, renderer e rota implementados e testados. Fase 8 concluída em 2026-10-20. | Nenhum bloqueio. Logo e layout visual concluídos na iniciativa 14. |
 | Ordem de produção (Fase 8) | Aggregate de Orçamento, status `CONFIRMED`/`IN_PRODUCTION`/`COMPLETED`, dados técnicos da cortina, enum de histórico | Sim: projeção, use case, renderer e rota implementados e testados, sem `ProductionOrder` por decisão de arquitetura. Fase 8 concluída em 2026-10-20. | Nenhum. |
 | Dashboard (Fase 9) | `QuoteStatus`, condições derivadas `EXPIRED`/instalação atrasada, `scheduledInstallationAt`, queries de leitura | Sim: read model, query, repositório Prisma, DTO, mapper e `GET /dashboard` implementados e testados. Fase concluída em 2026-10-20. | Nenhum. |
 | Frontend (Fase 11) | Contratos HTTP de Auth, Clientes, Orçamento, Documentos, Dashboard e Dados do Negócio | Sim; Fase 11 concluída em 2026-10-21. | Nenhum bloqueio funcional. Evidência em `docs/development/11-frontend.md`, FRONTEND-32. |
@@ -298,7 +298,7 @@ Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes n�
 
 **Gates finais (2026-10-20):** build, lint, 1066 testes unitários, 80 testes E2E, `prisma validate` e `prisma migrate status` aprovados; `git diff --check` limpo.
 
-**Pendência operacional:** o PNG real da logo (D150) não foi fornecido. O renderer funciona sem logo e não cria imagem substituta; a pendência é exclusivamente visual e não bloqueia a conclusão funcional.
+**Pendência operacional:** encerrada em 2026-11-28 — o PNG real da logo foi fornecido e incorporado, e o layout dos dois documentos foi revisado pela iniciativa complementar 14 (DOCVIS-02..04).
 
 **Dependência:** a geração do PDF comercial depende da Fase 10 (identidade do negócio). A ordem de produção depende apenas do núcleo de Orçamento.
 
@@ -338,13 +338,13 @@ Esta ordem não conflita com `PROJECT_SPEC` nem com `ARCHITECTURE`: as fontes n�
 
 - [x] Consultar configuração.
 - [x] Atualizar dados do negócio.
-- [ ] Manter logo como asset fixo.
+- [x] Manter logo como asset fixo.
 
 **Correção documental (DOCUMENTOS-21):** a marcação anterior deste item como
 concluído não correspondia ao repositório. O suporte ao asset fixo foi
-implementado na Fase 8 (D150), mas o PNG real nunca foi fornecido; a pendência
-é exclusivamente visual e está registrada na Fase 8. O módulo de dados do
-negócio permanece concluído.
+implementado na Fase 8 (D150), mas o PNG real só foi fornecido em 2026-11-28,
+quando foi incorporado e o layout dos documentos foi revisado pela iniciativa
+14. O módulo de dados do negócio permanece concluído.
 
 **Evidência do estado atual:** módulo `backend/src/modules/dados-do-negocio/` com `DadosDoNegocioModule`, `PrismaBusinessDataStore` sobre o model `BusinessData`, `GetBusinessDataQuery`, `UpdateBusinessDataUseCase`, DTOs, mappers e `GET`/`PUT /dados-do-negocio` protegidos por `AuthGuard`. Testes unitários, um arquivo de integração serial para `business_data` e E2E em `backend/test/dados-do-negocio.e2e-spec.ts`. Gates finais: build, lint, 931 testes unitários/integração, 44 testes E2E e `prisma validate` aprovados.
 
@@ -446,28 +446,28 @@ negócio permanece concluído.
 
 ### Iniciativa complementar — Identidade dos documentos e número comercial
 
-**Estado:** EM ANDAMENTO — decisões aprovadas em 2026-11-26/2026-11-28; NUMERO-01 e NUMERO-02 concluídas em 2026-11-28; NUMERO-03 pendente de recriação da homologação.
+**Estado:** EM ANDAMENTO — NUMERO-01..03 e DOCVIS-01..04 concluídas em 2026-11-28; DOCVIS-05 aguardando aceitação visual.
 
 **Objetivo:** completar dois requisitos de apresentação já presentes nas fontes: a identidade visual dos documentos gerados sob demanda (`PROJECT_SPEC.md` §2.7 e §10.2) e a mudança do prefixo do número comercial (`PROJECT_SPEC.md` §4.3), substituindo `ORÇ-` por um prefixo sem cedilha escolhido pelo produto.
 
 **Contexto:** a UFIN não incluiu a reformulação visual do PDF; ela aparece na UFIN apenas como regressão (UFIN-07). A Fase 8 fechou com aceitação funcional e deixou a finalização visual pendente do PNG da logo (D150). O prefixo `ORÇ-` foi aprovado por D81 em 2026-10-19, que rejeitou `ORC` por contrariar o formato então explícito em `PROJECT_SPEC.md` §4.3; a mudança atual inverte essa decisão e exige atualizar as fontes antes do código.
 
-**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; todas as decisões aprovadas em 2026-11-26/2026-11-28; implementação pendente).
+**Spec:** `docs/development/14-documentos-e-numeracao.md` (D348–D358; todas as decisões aprovadas em 2026-11-26/2026-11-28; implementação concluída, exceto aceitação visual).
 
 | Task | Objetivo e dependências | Critério de conclusão |
 |---|---|---|
 | NUMERO-01 — Decisão e atualização das fontes **[x]** | Registrar D356 (`ORC`) e D357 (recriar dados de teste) e atualizar `PROJECT_SPEC.md` §4.3/§10.2, `ARCHITECTURE.md` e D81/D82 em `04-orcamentos.md`, com nota de substituição. Sem código. Concluída em 2026-11-28. | Fontes normativas atualizadas; prefixo `ORC` registrado; nenhuma decisão aberta no grupo. |
 | NUMERO-02 — Domínio e testes **[x]** | Atualizar `quote-number.ts` (regex e formatação) e os testes sensíveis ao formato (`quote-number.spec.ts`, `quote-domain-regression.spec.ts`, regex E2E e fixtures). Depende de NUMERO-01. Concluída em 2026-11-28: build, lint, 96 arquivos/1095 testes e 10 arquivos/86 E2E verdes em PostgreSQL local. | Build, lint e testes unitários verdes; regras de numeração inalteradas; busca e frontend inalterados. |
-| NUMERO-03 — Dados de teste e regressão **[ ]** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar o fechamento. Depende de NUMERO-02. O banco local de desenvolvimento já foi limpo e os E2E passaram em 2026-11-28; falta a recriação da homologação. | Bancos recriados; nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
+| NUMERO-03 — Dados de teste e regressão **[x]** | Aplicar D357: recriar os bancos de desenvolvimento e homologação, rodar E2E e atualizar o fechamento. Depende de NUMERO-02. Concluída em 2026-11-28: banco local limpo, homologação recriada e 86 E2E verdes. | Bancos recriados; nenhuma linha com prefixo antigo; todas as linhas carregam pelo mapper; `pnpm test:e2e` verde; `prisma migrate status` limpo. |
 | DOCVIS-01 — Validação e fechamento das decisões visuais **[x]** | Validar D348–D355, incluindo composição visual (D352/D353) e disponibilidade do PNG da logo (D351); D350 já está aprovada. Sem código. Concluída em 2026-11-28; logo incorporada em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png`. | Decisões visuais aprovadas e promovidas a `[A]`; asset incorporado ao repositório. |
-| DOCVIS-02 — Tema e primitivas de layout **[ ]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Depende de DOCVIS-01. | Build e lint verdes; testes de quebra e paginação inalterados; helpers cobertos por teste. |
-| DOCVIS-03 — PDF comercial **[ ]** | Aplicar a nova composição mantendo D159/D160–D168. Depende de DOCVIS-02 e do asset da logo para o cabeçalho. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
-| DOCVIS-04 — Ordem de produção **[ ]** | Aplicar a nova tabela mantendo D169/D171. Depende de DOCVIS-02. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página; legibilidade P&B. |
-| DOCVIS-05 — Regressão e aceitação visual **[ ]** | Gates completos, PDFs de amostra para revisão humana e atualização de `08-documentos.md` e da spec 14. Depende de DOCVIS-03 e DOCVIS-04. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
+| DOCVIS-02 — Tema e primitivas de layout **[x]** | Criar `document-theme.ts` e helpers de layout no renderer, preservando `DocumentWriter`, `wrapText` e paginação. Concluída em 2026-11-28: tokens, fontes Montserrat/Playfair via fontkit, loader e cópia no build. | Build e lint verdes; testes de quebra e paginação preservados. |
+| DOCVIS-03 — PDF comercial **[x]** | Aplicar a nova composição mantendo D159/D160–D168. Concluída em 2026-11-28. | Testes de conteúdo e sentinelas verdes; ordem dos blocos preservada; acentos e caracteres pt-BR verificados. |
+| DOCVIS-04 — Ordem de produção **[x]** | Aplicar a nova tabela mantendo D169/D171. Concluída em 2026-11-28. | Testes de conteúdo verdes; nenhum dado proibido; cabeçalho repetido na quebra de página. |
+| DOCVIS-05 — Regressão e aceitação visual **[ ]** | Gates completos, PDFs de amostra para revisão humana e atualização de `08-documentos.md` e da spec 14. Gates verdes e amostras geradas em 2026-11-28; falta a aceitação visual humana. | `pnpm build`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` verdes; aceitação visual registrada com o PNG real; docs atualizados. |
 
 **Dependências:** NUMERO-01 → NUMERO-02 → NUMERO-03; DOCVIS-01 → DOCVIS-02 → DOCVIS-03/DOCVIS-04 → DOCVIS-05. Recomenda-se executar NUMERO primeiro por ser a mudança menor e mecânica, evitando reescrever exemplos de número duas vezes. A iniciativa inteira precede a Fase 12.
 
-**Limites:** não adicionar campos às projeções fechadas; não alterar contratos HTTP, frontend, schema Prisma (o backfill é migração somente de dados) nem as regras de numeração; não reescrever documentos de auditoria históricos.
+**Limites:** não adicionar campos às projeções fechadas; não alterar contratos HTTP, frontend, schema Prisma nem as regras de numeração; a recriação dos bancos substitui o backfill (D357); não reescrever documentos de auditoria históricos.
 
 ---
 

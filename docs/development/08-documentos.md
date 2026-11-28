@@ -4,9 +4,9 @@
 **Decisões:** D143–D209.
 **Implementação:** concluída em 2026-10-20; evidências e gates em “Fechamento da fase (DOCUMENTOS-21)” ao final.
 **Auditoria de origem:** `docs/development/08-documentos-audit.md` (DOCUMENTOS-01).
-**Pendência operacional:** o PNG real da logo (D150) continua ausente. O renderer está implementado e gera o PDF sem logo enquanto o asset não existe; a pendência é exclusivamente visual e não bloqueia a conclusão funcional da fase.
+**Pendência operacional:** encerrada em 2026-11-28. O PNG real da logo (D150) foi fornecido e incorporado ao backend; o layout dos dois documentos foi revisado na iniciativa `14-documentos-e-numeracao.md` (DOCVIS-02..04, D349–D354).
 
-> Esta spec fecha as decisões técnicas, funcionais e de contrato da Fase 8. Todas as decisões propostas ou que exigiam validação humana foram **aprovadas em 2026-10-20**. A implementação está autorizada e segue a decomposição definitiva `DOCUMENTOS-03…21` (seção 13); a única pendência é o asset PNG da logo para a finalização visual.
+> Esta spec fecha as decisões técnicas, funcionais e de contrato da Fase 8. Todas as decisões propostas ou que exigiam validação humana foram **aprovadas em 2026-10-20**. A implementação está autorizada e segue a decomposição definitiva `DOCUMENTOS-03…21` (seção 13); o asset PNG da logo foi fornecido em 2026-11-28.
 
 ---
 
@@ -216,9 +216,11 @@ export abstract class QuoteDocumentRenderer {
 
 **Status:** Aprovada em 2026-10-20.
 
+**Revisão (2026-11-28):** substituída por D350 (`14-documentos-e-numeracao.md`). Os documentos passam a usar Montserrat no corpo e Playfair Display nos títulos, embutidas com `@pdf-lib/fontkit`; Helvetica permanece apenas como fallback conceitual. A normalização de `U+00A0` e os testes de acento continuam obrigatórios.
+
 #### D150 — Logo e identidade visual fixa [A]
 
-`PROJECT_SPEC.md` §2.7 e §10.2 exigem template visual fixo com identidade do negócio e logo fixos, sem upload. O repositório **não contém** nenhum logo do negócio (apenas assets do template Vite). O `IMPLEMENTATION_PLAN.md` Fase 10 marca `[x] Manter logo como asset fixo`, mas essa marcação não corresponde ao estado real (auditoria, I19); não deve ser tratada como evidência de que o asset existe.
+`PROJECT_SPEC.md` §2.7 e §10.2 exigem template visual fixo com identidade do negócio e logo fixos, sem upload. Na abertura da Fase 8 o repositório não continha o logo do negócio (apenas assets do template Vite); o asset foi fornecido em 2026-11-28 e incorporado ao backend.
 
 **Decisão aprovada em 2026-10-20:**
 
@@ -228,11 +230,11 @@ export abstract class QuoteDocumentRenderer {
 - o renderer embute o PNG no PDF;
 - não inventar, gerar automaticamente ou substituir a logo por uma imagem genérica.
 
-**Pendência operacional:** se o PNG ainda não tiver sido fornecido quando a implementação chegar ao renderer, estruturar o suporte ao asset (leitura e cópia de build) e reportar o bloqueio da finalização visual. A implementação não deve criar uma imagem substituta; a aceitação visual do renderer fica pendente até o asset ser fornecido.
+**Asset fornecido (2026-11-28):** o PNG foi incorporado em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png` (2075 × 743, RGBA) e é copiado para `dist/` via `nest-cli.json`; o renderer o embute no cabeçalho conforme D351 (`14-documentos-e-numeracao.md`). A pendência operacional está encerrada.
 
 **Motivo:** o logo é um asset fixo, não um dado gerenciável pelo usuário; §2.7 exige identidade visual fixa.
 
-**Status:** Aprovada em 2026-10-20, com pendência de asset.
+**Status:** Aprovada em 2026-10-20; asset fornecido em 2026-11-28.
 
 #### D151 — Locale `pt-BR` e formatadores [A]
 
@@ -269,16 +271,18 @@ export abstract class QuoteDocumentRenderer {
 **Regras de apresentação:**
 
 - A4 (595,28 × 841,89 pt), margens de 48 pt;
-- Helvetica 10/12 para corpo, 16 bold para título, 11 bold para rótulos de seção;
+- Montserrat 10/13,5 para corpo, Playfair Display 20 para o título do documento e Montserrat 9 para rótulos de seção (D349/D350);
 - quebra de página quando o cursor ultrapassar a margem inferior; nova página e continuação;
 - na ordem de produção, repetir o cabeçalho da tabela na nova página;
 - descrições/materiais longos quebram com `maxWidth` e `lineHeight`;
-- rodapé opcional com “Página X” (sem total, para evitar duas passagens);
+- rodapé com o número do orçamento à esquerda e “Página X” à direita (D354);
 - nenhuma imagem além do logo (D150).
 
 **Motivo:** o número de cortinas é variável e o documento não pode cortar conteúdo. A apresentação exata não está nas fontes; esta foi a decisão aprovada em 2026-10-20.
 
 **Status:** Aprovada em 2026-10-20.
+
+**Revisão (2026-11-28):** a apresentação passou a vir de `document-theme.ts` (D349) com Montserrat/Playfair (D350). A4, margens de 48 pt, quebra automática e repetição do cabeçalho da tabela permanecem; o rodapé exibe também o número do orçamento (D354).
 
 ### 6.3 Integração com outros módulos e projeções
 
@@ -1148,8 +1152,8 @@ A Fase 11 pode consumir:
 | D145 — localização no módulo | dentro de `orcamentos`; novo módulo; `shared` | dentro de `orcamentos` | documento deriva do aggregate; sem novo contexto/ACL | Aprovada |
 | D147 — porta do renderer | uma porta/dois métodos; duas portas; import direto | uma porta/dois métodos | mesma capacidade, sem acoplar à biblioteca | Aprovada |
 | D148 — biblioteca | pdf-lib; pdfkit; fork; Chromium; serviço externo | pdf-lib 1.17.1 em memória | sem binário/Chromium; runtime atual; tipos | Aprovada |
-| D149 — fonte | Helvetica WinAnsi; TTF embutida; Times | Helvetica WinAnsi | português cabe em WinAnsi; sem asset | Aprovada |
-| D150 — logo | PNG fixo; só texto; base64; SVG | PNG fixo versionado | §2.7 exige logo fixo; asset ainda não fornecido | Aprovada — asset pendente |
+| D149 — fonte | Helvetica WinAnsi; TTF embutida; Times | Montserrat + Playfair Display (D350, 2026-11-28) | fidelidade à marca; português coberto pelas fontes embutidas | Revisada |
+| D150 — logo | PNG fixo; só texto; base64; SVG | PNG fixo versionado | §2.7 exige logo fixo; asset fornecido em 2026-11-28 | Aprovada — asset fornecido |
 | D151 — locale | `Intl` explícito; manual; locale do processo | `Intl` pt-BR + America/Sao_Paulo | formato brasileiro e data correta | Aprovada |
 | D152 — layout | A4 paginado; página única; HTML/Chromium | A4 paginado | número de cortinas é variável | Aprovada |
 | D154 — wiring de Dados do Negócio | exportar query; porta nova; Prisma direto | exportar query e importar módulo | mínimo para D140 | Aprovada |
@@ -1228,8 +1232,8 @@ Todas as 37 decisões abaixo foram aprovadas em 2026-10-20. As decisões D150, D
 - **D145** — documentos dentro do módulo `orcamentos`.
 - **D147** — porta `QuoteDocumentRenderer` com dois métodos explícitos.
 - **D148** — `pdf-lib` 1.17.1, em memória, sem Chromium.
-- **D149** — Helvetica/Helvetica-Bold WinAnsi.
-- **D150** — PNG fixo versionado, sem upload/CRUD; asset pendente.
+- **D149** — revisada por D350: Montserrat no corpo e Playfair Display nos títulos.
+- **D150** — PNG fixo versionado, sem upload/CRUD; asset fornecido em 2026-11-28.
 - **D151** — `Intl` `pt-BR` + `America/Sao_Paulo`.
 - **D152** — A4, margens e paginação automática.
 - **D154** — exportar `GetBusinessDataQuery` e importar `DadosDoNegocioModule`.
@@ -1271,9 +1275,9 @@ Todas as 37 decisões abaixo foram aprovadas em 2026-10-20. As decisões D150, D
 
 ### D150 — Logo
 
-- **Status:** aprovada, com pendência operacional de asset.
+- **Status:** aprovada; asset fornecido em 2026-11-28.
 - **Decisão:** PNG fixo versionado em `backend/src/modules/orcamentos/infrastructure/documents/assets/logo.png`, copiado para `dist/` via `nest-cli.json`; sem upload, CRUD, configuração ou gerenciamento; o renderer embute o PNG.
-- **Pendência:** o asset ainda não foi fornecido. A implementação deve estruturar leitura e cópia de build; se o PNG não existir ao finalizar o renderer, reportar o bloqueio da finalização visual e **não** criar imagem substituta. Não há bloqueio funcional para decompor `DOCUMENTOS-03+`.
+- **Asset:** o PNG foi fornecido em 2026-11-28 e incorporado; a pendência operacional está encerrada.
 
 ### D174 — Estados do PDF comercial
 
@@ -1319,7 +1323,7 @@ Todas as 37 decisões abaixo foram aprovadas em 2026-10-20. As decisões D150, D
 
 ## 13. Decomposição definitiva das tasks
 
-> A implementação está autorizada. Não há decisão `[P]` ou `[V]`; não há bloqueio funcional para iniciar `DOCUMENTOS-03`. A única pendência é operacional: o PNG da logo (D150) precisa ser fornecido antes da finalização visual do renderer, sem impedir o restante da fase.
+> A implementação está autorizada. Não há decisão `[P]` ou `[V]`; não há bloqueio funcional para iniciar `DOCUMENTOS-03`. A pendência operacional do PNG da logo (D150) foi encerrada em 2026-11-28.
 
 A sequência preliminar `DOCUMENTOS-03…08` foi substituída pela decomposição definitiva abaixo. Nenhuma task foi executada nesta rodada.
 
